@@ -1,0 +1,2761 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Y & S Care — Healthcare Consultation</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<style>
+/* ===== DESIGN TOKENS ===== */
+:root {
+  --primary: #0D7377;
+  --primary-dark: #085A5E;
+  --primary-light: #14A8AE;
+  --secondary: #32E0C4;
+  --accent: #FF6B6B;
+  --accent2: #FFB347;
+  --bg: #F0F4F8;
+  --bg2: #E2EBF0;
+  --bg3: #D4E0EA;
+  --surface: #FFFFFF;
+  --surface2: #F8FBFD;
+  --border: rgba(13,115,119,0.12);
+  --border2: rgba(13,115,119,0.3);
+  --text: #0D1B2A;
+  --text2: #3D5166;
+  --text3: #7A8FA0;
+  --shadow: 0 4px 24px rgba(13,115,119,0.1);
+  --shadow2: 0 16px 48px rgba(13,115,119,0.18);
+  --radius: 16px;
+  --radius2: 24px;
+  --nav-h: 68px;
+  --bottom-nav-h: 64px;
+  --font-display: 'Playfair Display', serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+[data-theme="dark"] {
+  --primary: #14A8AE;
+  --primary-dark: #0D7377;
+  --primary-light: #32E0C4;
+  --secondary: #32E0C4;
+  --bg: #060F14;
+  --bg2: #0D1A20;
+  --bg3: #132530;
+  --surface: #0F2030;
+  --surface2: #152940;
+  --border: rgba(20,168,174,0.15);
+  --border2: rgba(50,224,196,0.3);
+  --text: #E8F4F8;
+  --text2: #8FB8CC;
+  --text3: #4A7090;
+  --shadow: 0 4px 24px rgba(0,0,0,0.4);
+  --shadow2: 0 16px 48px rgba(0,0,0,0.6);
+}
+
+/* ===== RESET ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.6;
+  overflow-x: hidden;
+  transition: background 0.3s, color 0.3s;
+}
+a { text-decoration: none; color: inherit; }
+button { cursor: pointer; border: none; font-family: inherit; }
+input, textarea, select { font-family: inherit; }
+ul { list-style: none; }
+.hidden { display: none !important; }
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 3px; }
+
+/* ===== SUBTLE MEDICAL PATTERN ===== */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(circle at 1px 1px, rgba(13,115,119,0.04) 1px, transparent 0);
+  background-size: 32px 32px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ===== LAYOUT ===== */
+.page { display: none; }
+.page.active { display: block; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.page-content { padding-top: var(--nav-h); min-height: 100vh; position: relative; z-index: 1; }
+
+/* ===== BUTTONS ===== */
+.btn-primary {
+  padding: 11px 22px;
+  background: var(--primary);
+  color: #fff;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: var(--transition);
+  display: inline-flex; align-items: center; gap: 7px;
+  border: none;
+}
+.btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); box-shadow: 0 8px 20px rgba(13,115,119,0.3); }
+.btn-secondary {
+  padding: 11px 22px;
+  background: var(--surface);
+  color: var(--primary);
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  border: 1.5px solid var(--border2);
+  transition: var(--transition);
+  display: inline-flex; align-items: center; gap: 7px;
+}
+.btn-secondary:hover { background: var(--primary); color: #fff; }
+.btn-accent {
+  padding: 11px 22px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: var(--transition);
+  display: inline-flex; align-items: center; gap: 7px;
+}
+.btn-accent:hover { filter: brightness(1.1); transform: translateY(-1px); }
+.btn-ghost {
+  padding: 9px 18px;
+  background: transparent;
+  color: var(--text2);
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  border: 1px solid var(--border);
+  transition: var(--transition);
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.btn-ghost:hover { border-color: var(--primary); color: var(--primary); }
+.btn-icon {
+  width: 40px; height: 40px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text2);
+  font-size: 15px;
+  transition: var(--transition);
+  cursor: pointer;
+  position: relative;
+}
+.btn-icon:hover { border-color: var(--primary); color: var(--primary); background: rgba(13,115,119,0.05); }
+.badge {
+  position: absolute; top: -5px; right: -5px;
+  width: 17px; height: 17px;
+  background: var(--accent);
+  border-radius: 50%;
+  font-size: 9px; font-weight: 700;
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  border: 2px solid var(--surface);
+  font-family: var(--font-mono);
+}
+
+/* ===== TOP NAVBAR ===== */
+#top-nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  height: var(--nav-h);
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  z-index: 1000;
+  transition: background 0.3s;
+}
+[data-theme="dark"] #top-nav { background: rgba(6,15,20,0.92); }
+.nav-inner {
+  max-width: 1200px; margin: 0 auto; padding: 0 24px;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 100%;
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 10px;
+  cursor: pointer; font-family: var(--font-display);
+  font-size: 22px; font-weight: 700;
+}
+.logo-mark {
+  width: 40px; height: 40px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 18px;
+}
+.logo-text span { color: var(--primary); }
+.nav-links { display: flex; align-items: center; gap: 2px; }
+.nav-links a {
+  padding: 8px 14px; border-radius: 10px;
+  font-size: 14px; font-weight: 500; color: var(--text2);
+  transition: var(--transition);
+}
+.nav-links a:hover, .nav-links a.active { color: var(--primary); background: rgba(13,115,119,0.08); }
+.nav-actions { display: flex; align-items: center; gap: 8px; }
+.emergency-btn {
+  display: flex; align-items: center; gap: 6px;
+  padding: 8px 14px;
+  background: rgba(255,107,107,0.1);
+  border: 1.5px solid rgba(255,107,107,0.3);
+  color: var(--accent);
+  border-radius: 10px;
+  font-size: 13px; font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  animation: pulse-red 2s infinite;
+}
+.emergency-btn:hover { background: var(--accent); color: #fff; }
+@keyframes pulse-red {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255,107,107,0); }
+  50% { box-shadow: 0 0 0 6px rgba(255,107,107,0.1); }
+}
+
+/* ===== BOTTOM NAV (Mobile) ===== */
+#bottom-nav {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  height: var(--bottom-nav-h);
+  background: rgba(255,255,255,0.97);
+  backdrop-filter: blur(20px);
+  border-top: 1px solid var(--border);
+  display: none; z-index: 1000;
+}
+[data-theme="dark"] #bottom-nav { background: rgba(6,15,20,0.97); }
+.bottom-nav-inner { display: grid; grid-template-columns: repeat(4,1fr); height: 100%; }
+.bnav-item {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 3px; cursor: pointer; color: var(--text3);
+  transition: var(--transition);
+}
+.bnav-item.active { color: var(--primary); }
+.bnav-item i { font-size: 19px; }
+.bnav-item span { font-size: 10px; font-weight: 500; }
+
+/* EMERGENCY FAB (Mobile) */
+#emergency-fab {
+  position: fixed; bottom: calc(var(--bottom-nav-h) + 16px); right: 16px;
+  width: 52px; height: 52px;
+  background: var(--accent);
+  border-radius: 50%;
+  display: none;
+  align-items: center; justify-content: center;
+  color: #fff; font-size: 20px;
+  z-index: 999;
+  box-shadow: 0 4px 20px rgba(255,107,107,0.5);
+  animation: pulse-red 1.5s infinite;
+  cursor: pointer;
+}
+
+/* ===== RESPONSIVE SWITCHES ===== */
+@media (max-width: 768px) {
+  .page-content { padding-bottom: var(--bottom-nav-h); }
+  #bottom-nav { display: block; }
+  #emergency-fab { display: flex; }
+  .nav-links, .nav-actions .btn-primary, .nav-actions .btn-secondary,
+  .nav-actions .emergency-btn { display: none; }
+}
+@media (min-width: 769px) { #bottom-nav { display: none !important; } #emergency-fab { display: none !important; } }
+
+/* ===== SECTION STYLES ===== */
+section { padding: 80px 0; }
+.section-header { text-align: center; margin-bottom: 52px; }
+.section-pill {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 5px 16px;
+  background: rgba(13,115,119,0.08);
+  border: 1px solid var(--border2);
+  border-radius: 100px;
+  font-size: 12px; font-weight: 600; color: var(--primary);
+  text-transform: uppercase; letter-spacing: 1.5px;
+  margin-bottom: 16px;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3.5vw, 44px);
+  font-weight: 700; line-height: 1.2;
+  margin-bottom: 12px; color: var(--text);
+}
+.section-title em { color: var(--primary); font-style: normal; }
+.section-desc { font-size: 16px; color: var(--text2); max-width: 540px; margin: 0 auto; line-height: 1.75; }
+
+/* ===== HERO ===== */
+.hero {
+  min-height: calc(100vh - var(--nav-h));
+  display: flex; align-items: center;
+  position: relative; overflow: hidden; padding: 60px 0;
+}
+.hero-mesh {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 70% 70% at 80% 50%, rgba(13,115,119,0.08) 0%, transparent 60%),
+              radial-gradient(ellipse 50% 60% at 20% 80%, rgba(50,224,196,0.05) 0%, transparent 50%);
+}
+.hero-circles {
+  position: absolute;
+  top: -100px; right: -100px;
+  width: 500px; height: 500px;
+  border-radius: 50%;
+  border: 60px solid rgba(13,115,119,0.04);
+  animation: spin-slow 30s linear infinite;
+}
+.hero-circles::before {
+  content: '';
+  position: absolute;
+  inset: 40px;
+  border-radius: 50%;
+  border: 40px solid rgba(50,224,196,0.06);
+}
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+.hero-content {
+  position: relative; z-index: 2;
+  max-width: 1200px; margin: 0 auto; padding: 0 24px;
+  display: grid; grid-template-columns: 1fr 480px; gap: 60px; align-items: center;
+}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 16px;
+  background: rgba(13,115,119,0.08);
+  border: 1px solid var(--border2);
+  border-radius: 100px;
+  font-size: 13px; font-weight: 600; color: var(--primary);
+  margin-bottom: 24px;
+}
+.hero-eyebrow .dot { width: 8px; height: 8px; background: var(--secondary); border-radius: 50%; animation: blink 1.5s infinite; }
+@keyframes blink { 0%,100%{opacity:1}50%{opacity:0.3} }
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5vw, 62px);
+  font-weight: 800; line-height: 1.1;
+  margin-bottom: 20px; color: var(--text);
+}
+.hero-title .teal { color: var(--primary); }
+.hero-title .line2 { display: block; }
+.hero-desc { font-size: 17px; color: var(--text2); margin-bottom: 36px; line-height: 1.75; max-width: 500px; }
+.hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 44px; }
+.hero-ctas .btn-primary { padding: 14px 28px; font-size: 15px; border-radius: 14px; }
+.hero-ctas .btn-secondary { padding: 14px 28px; font-size: 15px; border-radius: 14px; }
+.hero-stats { display: flex; gap: 32px; }
+.hero-stat { text-align: center; }
+.hero-stat .num { font-family: var(--font-display); font-size: 28px; font-weight: 800; color: var(--primary); }
+.hero-stat .lbl { font-size: 12px; color: var(--text3); margin-top: 2px; }
+.hero-visual { position: relative; }
+.hero-card-main {
+  background: var(--surface);
+  border-radius: var(--radius2);
+  border: 1px solid var(--border);
+  padding: 24px;
+  box-shadow: var(--shadow2);
+  animation: float 5s ease-in-out infinite;
+}
+@keyframes float { 0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)} }
+.doctor-hero-img {
+  width: 100%; height: 200px;
+  background: linear-gradient(135deg, rgba(13,115,119,0.08), rgba(50,224,196,0.12));
+  border-radius: 16px; margin-bottom: 16px;
+  display: flex; align-items: center; justify-content: center; font-size: 64px;
+  position: relative; overflow: hidden;
+}
+.doctor-hero-img::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0; height: 60px;
+  background: linear-gradient(to top, rgba(255,255,255,0.8), transparent);
+}
+[data-theme="dark"] .doctor-hero-img::after { background: linear-gradient(to top, rgba(15,32,48,0.8), transparent); }
+.availability-dot {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 12px; border-radius: 100px;
+  background: rgba(50,224,196,0.12); border: 1px solid rgba(50,224,196,0.3);
+  font-size: 11px; font-weight: 600; color: #0D7377;
+  margin-bottom: 10px;
+}
+.availability-dot .dot { width: 6px; height: 6px; background: var(--secondary); border-radius: 50%; animation: blink 1.5s infinite; }
+[data-theme="dark"] .availability-dot { color: var(--secondary); }
+.hero-card-name { font-family: var(--font-display); font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+.hero-card-spec { font-size: 13px; color: var(--text3); margin-bottom: 12px; }
+.hero-card-stars { color: #F59E0B; font-size: 13px; margin-bottom: 12px; }
+.floating-card {
+  position: absolute;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 16px;
+  box-shadow: var(--shadow);
+  font-size: 13px;
+}
+.fc-1 { top: -20px; left: -40px; animation: float 4s ease-in-out infinite 0.5s; }
+.fc-2 { bottom: 20px; right: -40px; animation: float 4s ease-in-out infinite 1.5s; }
+.fc-title { font-weight: 700; font-size: 12px; color: var(--text3); margin-bottom: 4px; }
+.fc-val { font-family: var(--font-display); font-size: 18px; font-weight: 700; color: var(--primary); }
+
+/* ===== SEARCH BAR ===== */
+.search-hero {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius2);
+  padding: 16px;
+  display: flex; gap: 10px; align-items: center;
+  box-shadow: var(--shadow);
+  flex-wrap: wrap;
+}
+.search-input-wrap {
+  flex: 1; min-width: 160px;
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 14px;
+  background: var(--bg);
+  border-radius: 12px; border: 1px solid var(--border);
+}
+.search-input-wrap i { color: var(--text3); font-size: 14px; }
+.search-input-wrap input {
+  border: none; background: transparent; color: var(--text);
+  font-size: 14px; font-family: inherit; outline: none; flex: 1;
+}
+.search-input-wrap input::placeholder { color: var(--text3); }
+.search-select {
+  padding: 10px 14px; background: var(--bg);
+  border: 1px solid var(--border); border-radius: 12px;
+  color: var(--text); font-family: inherit; font-size: 14px;
+  cursor: pointer; outline: none; min-width: 140px;
+}
+
+/* ===== DOCTOR CARDS ===== */
+.doctors-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+}
+.doctor-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius2);
+  overflow: hidden;
+  transition: var(--transition);
+  cursor: pointer;
+}
+.doctor-card:hover { transform: translateY(-4px); box-shadow: var(--shadow2); border-color: var(--border2); }
+.doc-img {
+  height: 180px;
+  background: linear-gradient(135deg, rgba(13,115,119,0.08), rgba(50,224,196,0.12));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 56px; position: relative; overflow: hidden;
+}
+.doc-avail-badge {
+  position: absolute; top: 12px; left: 12px;
+  padding: 4px 10px;
+  background: rgba(255,255,255,0.92);
+  border-radius: 100px;
+  font-size: 11px; font-weight: 600;
+  display: flex; align-items: center; gap: 4px;
+}
+.doc-avail-badge.available { color: #059669; }
+.doc-avail-badge.available .dot { background: #059669; }
+.doc-avail-badge.busy { color: #D97706; }
+.doc-avail-badge.busy .dot { background: #D97706; }
+.dot { width: 6px; height: 6px; border-radius: 50%; }
+.doc-wish {
+  position: absolute; top: 10px; right: 10px;
+  width: 32px; height: 32px;
+  background: rgba(255,255,255,0.9);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; color: var(--text3);
+  transition: var(--transition);
+}
+.doc-wish:hover { color: var(--accent); }
+.doc-body { padding: 16px; }
+.doc-spec-tag {
+  display: inline-flex;
+  padding: 3px 10px;
+  background: rgba(13,115,119,0.08);
+  border-radius: 100px;
+  font-size: 11px; font-weight: 600; color: var(--primary);
+  margin-bottom: 8px;
+}
+.doc-name { font-family: var(--font-display); font-size: 17px; font-weight: 700; margin-bottom: 4px; }
+.doc-qual { font-size: 12px; color: var(--text3); margin-bottom: 8px; }
+.doc-rating { display: flex; align-items: center; gap: 5px; margin-bottom: 12px; }
+.doc-rating .stars { color: #F59E0B; font-size: 12px; }
+.doc-rating .rval { font-weight: 700; font-size: 13px; color: var(--text); }
+.doc-rating .rcnt { font-size: 12px; color: var(--text3); }
+.doc-footer {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-top: 12px; border-top: 1px solid var(--border);
+}
+.doc-fee { font-family: var(--font-mono); font-size: 16px; font-weight: 700; color: var(--primary); }
+.doc-fee small { font-size: 11px; color: var(--text3); font-family: var(--font-body); font-weight: 400; }
+.doc-exp { font-size: 12px; color: var(--text3); }
+.doc-book-btn {
+  padding: 7px 14px;
+  background: var(--primary);
+  color: #fff;
+  border-radius: 10px;
+  font-size: 12px; font-weight: 600;
+  transition: var(--transition);
+}
+.doc-book-btn:hover { background: var(--primary-dark); }
+
+/* ===== PAGE HEADERS ===== */
+.page-header {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+  color: #fff; padding: 40px 0;
+  position: relative; overflow: hidden;
+}
+.page-header::before {
+  content: '';
+  position: absolute; top: -50%; right: -10%;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  border: 60px solid rgba(255,255,255,0.05);
+}
+.page-header-title { font-family: var(--font-display); font-size: 32px; font-weight: 800; margin-bottom: 4px; }
+.page-header-sub { opacity: 0.8; font-size: 15px; }
+
+/* ===== FILTER SIDEBAR ===== */
+.listing-layout {
+  display: grid; grid-template-columns: 280px 1fr; gap: 28px;
+  max-width: 1200px; margin: 0 auto; padding: 32px 24px 60px;
+}
+.filter-panel {
+  position: sticky; top: calc(var(--nav-h) + 16px);
+  height: fit-content;
+}
+.filter-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius2);
+  padding: 20px; margin-bottom: 14px;
+}
+.filter-head {
+  font-family: var(--font-display); font-size: 14px; font-weight: 700;
+  color: var(--text); margin-bottom: 14px;
+  display: flex; align-items: center; gap: 8px;
+}
+.filter-head i { color: var(--primary); font-size: 13px; }
+.filter-opt {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 8px 0; cursor: pointer; font-size: 14px; color: var(--text2);
+  border-bottom: 1px solid var(--border); transition: var(--transition);
+}
+.filter-opt:last-child { border-bottom: none; }
+.filter-opt:hover { color: var(--primary); }
+.filter-opt.selected { color: var(--primary); font-weight: 600; }
+.fcheck {
+  width: 18px; height: 18px; border-radius: 5px;
+  border: 2px solid var(--border); display: flex; align-items: center; justify-content: center;
+  font-size: 10px; transition: var(--transition); flex-shrink: 0;
+}
+.filter-opt.selected .fcheck { background: var(--primary); border-color: var(--primary); color: #fff; }
+.fcnt { font-size: 11px; color: var(--text3); font-family: var(--font-mono); }
+.range-slider input { width: 100%; accent-color: var(--primary); margin: 8px 0; }
+.range-labels { display: flex; justify-content: space-between; font-size: 12px; color: var(--text3); font-family: var(--font-mono); }
+
+/* ===== TOOLBAR ===== */
+.toolbar {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 18px; gap: 12px; flex-wrap: wrap;
+}
+.result-info { font-size: 14px; color: var(--text2); }
+.result-info b { color: var(--text); }
+.sort-select {
+  padding: 8px 12px; background: var(--surface);
+  border: 1px solid var(--border); border-radius: 10px;
+  color: var(--text); font-family: inherit; font-size: 13px; cursor: pointer;
+}
+.sort-select:focus { outline: none; border-color: var(--primary); }
+
+/* ===== SPECIALITY CHIPS ===== */
+.spec-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.spec-chip {
+  padding: 7px 16px;
+  background: var(--surface); border: 1.5px solid var(--border);
+  border-radius: 100px; font-size: 13px; font-weight: 500;
+  cursor: pointer; transition: var(--transition); display: flex; align-items: center; gap: 6px;
+}
+.spec-chip:hover, .spec-chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+/* ===== DOCTOR DETAIL PAGE ===== */
+.detail-layout {
+  max-width: 1200px; margin: 0 auto;
+  padding: 36px 24px 60px;
+  display: grid; grid-template-columns: 1fr 380px; gap: 36px;
+}
+.doc-profile-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius2); padding: 28px; margin-bottom: 20px;
+}
+.doc-profile-header { display: flex; gap: 20px; align-items: flex-start; margin-bottom: 20px; }
+.doc-profile-img {
+  width: 100px; height: 100px;
+  background: linear-gradient(135deg, rgba(13,115,119,0.1), rgba(50,224,196,0.15));
+  border-radius: var(--radius);
+  display: flex; align-items: center; justify-content: center; font-size: 42px;
+  flex-shrink: 0; border: 2px solid var(--border);
+}
+.doc-profile-info .doc-name { font-family: var(--font-display); font-size: 22px; font-weight: 800; margin-bottom: 4px; }
+.doc-profile-info .spec { font-size: 14px; color: var(--primary); font-weight: 600; margin-bottom: 6px; }
+.doc-profile-info .qual { font-size: 13px; color: var(--text3); }
+.doc-meta-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px;
+}
+.doc-meta-item {
+  background: var(--bg); border-radius: 12px; padding: 14px;
+  text-align: center;
+}
+.doc-meta-item .mval { font-family: var(--font-display); font-size: 20px; font-weight: 700; color: var(--primary); }
+.doc-meta-item .mlbl { font-size: 12px; color: var(--text3); margin-top: 2px; }
+.tabs-nav {
+  display: flex; gap: 2px; border-bottom: 1px solid var(--border); margin-bottom: 20px;
+}
+.tab-btn {
+  padding: 10px 16px; background: none;
+  color: var(--text3); font-size: 14px; font-weight: 600;
+  border-bottom: 2px solid transparent; margin-bottom: -1px;
+  transition: var(--transition); font-family: inherit; border-radius: 0;
+}
+.tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+.time-slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); gap: 8px; }
+.slot {
+  padding: 8px; text-align: center;
+  border: 1.5px solid var(--border); border-radius: 10px;
+  font-size: 12px; font-weight: 600; cursor: pointer;
+  transition: var(--transition); color: var(--text2);
+}
+.slot:hover { border-color: var(--primary); color: var(--primary); background: rgba(13,115,119,0.05); }
+.slot.selected { background: var(--primary); border-color: var(--primary); color: #fff; }
+.slot.unavailable { opacity: 0.4; cursor: not-allowed; text-decoration: line-through; }
+.booking-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius2); padding: 24px;
+  position: sticky; top: calc(var(--nav-h) + 16px);
+  height: fit-content;
+}
+.booking-fee { font-family: var(--font-display); font-size: 32px; font-weight: 800; color: var(--primary); margin-bottom: 4px; }
+.consult-type-btns { display: flex; gap: 8px; margin-bottom: 20px; }
+.consult-btn {
+  flex: 1; padding: 10px 8px;
+  border: 1.5px solid var(--border); border-radius: 12px;
+  cursor: pointer; text-align: center; transition: var(--transition);
+  font-size: 13px; font-weight: 600; color: var(--text2);
+  background: var(--bg);
+}
+.consult-btn.active { border-color: var(--primary); background: rgba(13,115,119,0.08); color: var(--primary); }
+.consult-btn i { display: block; font-size: 18px; margin-bottom: 4px; }
+.date-picker {
+  display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 16px;
+  scrollbar-width: none;
+}
+.date-pill {
+  flex-shrink: 0; padding: 8px 14px;
+  border: 1.5px solid var(--border); border-radius: 12px;
+  text-align: center; cursor: pointer; transition: var(--transition);
+}
+.date-pill .day { font-size: 10px; color: var(--text3); font-weight: 600; text-transform: uppercase; }
+.date-pill .date { font-family: var(--font-display); font-size: 18px; font-weight: 700; color: var(--text); }
+.date-pill.active { background: var(--primary); border-color: var(--primary); }
+.date-pill.active .day, .date-pill.active .date { color: #fff; }
+
+/* ===== APPOINTMENT PAGES ===== */
+.appt-layout {
+  max-width: 1000px; margin: 0 auto; padding: 32px 24px 60px;
+  display: grid; grid-template-columns: 1fr 340px; gap: 28px;
+}
+.appt-section {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius2); padding: 24px; margin-bottom: 16px;
+}
+.appt-section-title {
+  font-family: var(--font-display); font-size: 17px; font-weight: 700;
+  margin-bottom: 18px; display: flex; align-items: center; gap: 10px;
+}
+.step-badge {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--primary); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700; flex-shrink: 0;
+}
+.form-group { margin-bottom: 14px; }
+.form-group label {
+  display: block; font-size: 11px; font-weight: 700;
+  color: var(--text3); text-transform: uppercase;
+  letter-spacing: 0.7px; margin-bottom: 6px;
+}
+.form-group input, .form-group select, .form-group textarea {
+  width: 100%; padding: 11px 14px;
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: 11px; color: var(--text); font-size: 14px; font-family: inherit;
+  transition: var(--transition);
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--primary); background: var(--surface); }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.summary-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius2); padding: 22px;
+  position: sticky; top: calc(var(--nav-h) + 16px); height: fit-content;
+}
+.summary-title { font-family: var(--font-display); font-size: 17px; font-weight: 700; margin-bottom: 18px; }
+.summary-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 9px 0; font-size: 14px; color: var(--text2);
+  border-bottom: 1px solid var(--border);
+}
+.summary-row:last-child { border-bottom: none; }
+.summary-row.total { font-weight: 700; font-size: 16px; color: var(--text); }
+.summary-row .val { font-family: var(--font-mono); font-weight: 600; color: var(--text); }
+.summary-row.total .val { color: var(--primary); font-size: 20px; }
+.coupon-row { display: flex; gap: 8px; margin: 12px 0; }
+.coupon-row input {
+  flex: 1; padding: 10px 12px;
+  background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+  color: var(--text); font-family: var(--font-mono); font-size: 13px; letter-spacing: 1px;
+}
+.coupon-row input:focus { outline: none; border-color: var(--primary); }
+.payment-methods { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-bottom: 14px; }
+.pay-method {
+  border: 2px solid var(--border); border-radius: 12px;
+  padding: 12px 8px; cursor: pointer; text-align: center;
+  transition: var(--transition); background: var(--bg);
+}
+.pay-method.active { border-color: var(--primary); background: rgba(13,115,119,0.08); }
+.pay-method i { font-size: 20px; display: block; margin-bottom: 4px; color: var(--primary); }
+.pay-method span { font-size: 11px; font-weight: 600; color: var(--text2); }
+
+/* ===== MY APPOINTMENTS ===== */
+.my-appt-layout { max-width: 860px; margin: 0 auto; padding: 32px 24px 60px; }
+.appt-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius2); padding: 20px; margin-bottom: 14px;
+  transition: var(--transition);
+}
+.appt-card:hover { border-color: var(--border2); box-shadow: var(--shadow); }
+.appt-card-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--border);
+}
+.appt-id { font-family: var(--font-mono); font-size: 12px; color: var(--text3); }
+.appt-date { font-size: 13px; color: var(--text2); }
+.status-badge {
+  padding: 4px 12px; border-radius: 100px; font-size: 12px; font-weight: 600;
+}
+.status-upcoming { background: rgba(13,115,119,0.1); color: var(--primary); border: 1px solid var(--border2); }
+.status-completed { background: rgba(34,197,94,0.1); color: #16a34a; border: 1px solid rgba(34,197,94,0.2); }
+.status-cancelled { background: rgba(239,68,68,0.1); color: #dc2626; border: 1px solid rgba(239,68,68,0.2); }
+.appt-doc-row { display: flex; align-items: center; gap: 14px; }
+.appt-doc-img {
+  width: 54px; height: 54px;
+  background: linear-gradient(135deg, rgba(13,115,119,0.1), rgba(50,224,196,0.15));
+  border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px;
+  flex-shrink: 0;
+}
+.appt-doc-name { font-weight: 700; font-size: 15px; margin-bottom: 3px; }
+.appt-doc-spec { font-size: 12px; color: var(--text3); margin-bottom: 4px; }
+.appt-time { font-size: 13px; color: var(--primary); font-weight: 600; }
+.appt-actions { display: flex; gap: 8px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); flex-wrap: wrap; }
+.btn-download {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 14px; background: rgba(13,115,119,0.08);
+  border: 1px solid var(--border2); color: var(--primary);
+  border-radius: 10px; font-size: 12px; font-weight: 600; transition: var(--transition);
+}
+.btn-download:hover { background: var(--primary); color: #fff; }
+.btn-cancel {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 14px; background: rgba(239,68,68,0.08);
+  border: 1px solid rgba(239,68,68,0.2); color: #dc2626;
+  border-radius: 10px; font-size: 12px; font-weight: 600; transition: var(--transition);
+}
+.btn-cancel:hover { background: #dc2626; color: #fff; }
+.btn-join {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 14px; background: var(--primary);
+  color: #fff; border-radius: 10px; font-size: 12px; font-weight: 600; transition: var(--transition);
+}
+.btn-join:hover { background: var(--primary-dark); }
+
+/* ===== AUTH ===== */
+.auth-page {
+  min-height: calc(100vh - var(--nav-h));
+  display: flex; align-items: center; justify-content: center;
+  padding: 40px 20px; position: relative; overflow: hidden;
+}
+.auth-bg {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 60% 60% at 50% 40%, rgba(13,115,119,0.06) 0%, transparent 60%);
+}
+.auth-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 28px; padding: 40px;
+  width: 100%; max-width: 440px;
+  position: relative; z-index: 2; box-shadow: var(--shadow2);
+}
+.auth-logo { text-align: center; margin-bottom: 28px; }
+.auth-logo .logo-mark { width: 52px; height: 52px; border-radius: 14px; margin: 0 auto 12px; font-size: 22px; }
+.auth-title { font-family: var(--font-display); font-size: 26px; font-weight: 800; text-align: center; margin-bottom: 4px; }
+.auth-sub { font-size: 14px; color: var(--text2); text-align: center; margin-bottom: 28px; }
+.submit-btn {
+  width: 100%; padding: 14px;
+  background: var(--primary); color: #fff;
+  border-radius: 13px; font-size: 15px; font-weight: 700;
+  font-family: inherit; transition: var(--transition);
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.submit-btn:hover { background: var(--primary-dark); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(13,115,119,0.3); }
+.auth-footer { text-align: center; margin-top: 20px; font-size: 14px; color: var(--text2); }
+.auth-footer a { color: var(--primary); font-weight: 600; }
+.auth-divider { display: flex; align-items: center; gap: 10px; margin: 18px 0; font-size: 12px; color: var(--text3); }
+.auth-divider::before, .auth-divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+.input-wrap { position: relative; }
+.pwd-toggle { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: var(--text3); cursor: pointer; font-size: 14px; }
+
+/* ===== PROFILE ===== */
+.profile-layout {
+  max-width: 960px; margin: 0 auto; padding: 32px 24px 60px;
+  display: grid; grid-template-columns: 250px 1fr; gap: 22px;
+}
+.profile-sidebar-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius2); padding: 24px; text-align: center; margin-bottom: 12px;
+  position: sticky; top: calc(var(--nav-h) + 12px); height: fit-content;
+}
+.profile-av {
+  width: 80px; height: 80px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-size: 32px; font-weight: 800; color: #fff;
+  margin: 0 auto 12px;
+}
+.profile-name { font-family: var(--font-display); font-size: 17px; font-weight: 700; margin-bottom: 4px; }
+.profile-email { font-size: 13px; color: var(--text3); }
+.profile-nav-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius2); overflow: hidden;
+}
+.p-nav-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 13px 16px; cursor: pointer; font-size: 14px;
+  font-weight: 500; color: var(--text2);
+  border-bottom: 1px solid var(--border); transition: var(--transition);
+}
+.p-nav-item:last-child { border-bottom: none; }
+.p-nav-item:hover { background: var(--bg); color: var(--text); }
+.p-nav-item.active { background: rgba(13,115,119,0.06); color: var(--primary); }
+.p-nav-item i { width: 16px; font-size: 14px; }
+.profile-content {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius2); padding: 28px;
+}
+.pc-title { font-family: var(--font-display); font-size: 20px; font-weight: 800; margin-bottom: 22px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+
+/* ===== MEDICAL PROFILE ===== */
+.med-info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.med-info-item {
+  background: var(--bg); border-radius: 12px; padding: 14px;
+  border: 1px solid var(--border);
+}
+.med-info-item .lbl { font-size: 11px; font-weight: 700; color: var(--text3); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+.med-info-item .val { font-size: 14px; font-weight: 600; color: var(--text); }
+
+/* ===== HOSPITAL/CLINIC PAGE ===== */
+.hospitals-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
+.hospital-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius2); overflow: hidden; transition: var(--transition);
+  cursor: pointer;
+}
+.hospital-card:hover { transform: translateY(-4px); box-shadow: var(--shadow2); border-color: var(--border2); }
+.hosp-img {
+  height: 160px;
+  background: linear-gradient(135deg, rgba(13,115,119,0.1), rgba(50,224,196,0.1));
+  display: flex; align-items: center; justify-content: center; font-size: 52px;
+  position: relative;
+}
+.hosp-type-badge {
+  position: absolute; top: 10px; left: 10px;
+  padding: 4px 10px;
+  background: var(--primary); color: #fff;
+  border-radius: 100px; font-size: 11px; font-weight: 600;
+}
+.hosp-body { padding: 18px; }
+.hosp-name { font-family: var(--font-display); font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+.hosp-addr { font-size: 13px; color: var(--text3); margin-bottom: 12px; display: flex; align-items: flex-start; gap: 6px; }
+.hosp-addr i { color: var(--primary); margin-top: 2px; flex-shrink: 0; }
+.hosp-stats { display: flex; gap: 16px; padding-top: 12px; border-top: 1px solid var(--border); }
+.hosp-stat { text-align: center; flex: 1; }
+.hosp-stat .hval { font-weight: 700; color: var(--primary); font-size: 15px; }
+.hosp-stat .hlbl { font-size: 11px; color: var(--text3); }
+
+/* ===== TESTIMONIALS ===== */
+.testimonials-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+.testimonial-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius2); padding: 24px; transition: var(--transition);
+}
+.testimonial-card:hover { border-color: var(--border2); transform: translateY(-2px); }
+.t-stars { color: #F59E0B; font-size: 14px; margin-bottom: 12px; }
+.t-text { font-size: 14px; color: var(--text2); line-height: 1.75; margin-bottom: 18px; font-style: italic; }
+.t-author { display: flex; align-items: center; gap: 10px; }
+.t-avatar {
+  width: 40px; height: 40px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-size: 16px; font-weight: 700; color: #fff;
+}
+.t-name { font-weight: 600; font-size: 14px; }
+.t-role { font-size: 12px; color: var(--text3); }
+
+/* ===== FAQ ===== */
+.faq-list { max-width: 720px; margin: 0 auto; }
+.faq-item { border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 8px; overflow: hidden; transition: var(--transition); }
+.faq-item.open { border-color: var(--border2); }
+.faq-q {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 20px; cursor: pointer; background: var(--surface);
+  font-weight: 600; font-size: 15px; transition: var(--transition);
+}
+.faq-q:hover { background: var(--surface2); }
+.faq-q i { transition: transform 0.3s; font-size: 13px; color: var(--text3); }
+.faq-item.open .faq-q i { transform: rotate(180deg); color: var(--primary); }
+.faq-a {
+  padding: 0 20px; max-height: 0; overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.3s;
+  font-size: 14px; color: var(--text2); line-height: 1.75; background: var(--surface);
+}
+.faq-item.open .faq-a { max-height: 200px; padding: 4px 20px 18px; }
+
+/* ===== FOOTER ===== */
+footer { background: var(--bg2); border-top: 1px solid var(--border); padding: 60px 0 28px; }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+.footer-brand .logo { font-family: var(--font-display); font-size: 20px; font-weight: 800; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+.footer-brand .desc { font-size: 14px; color: var(--text2); line-height: 1.6; margin-bottom: 20px; }
+.footer-socials { display: flex; gap: 8px; }
+.social-btn {
+  width: 36px; height: 36px; background: var(--surface);
+  border: 1px solid var(--border); border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; color: var(--text2); transition: var(--transition);
+}
+.social-btn:hover { color: var(--primary); border-color: var(--primary); }
+.footer-col h4 { font-weight: 700; font-size: 14px; margin-bottom: 16px; }
+.footer-col a { display: block; font-size: 14px; color: var(--text2); margin-bottom: 10px; transition: var(--transition); }
+.footer-col a:hover { color: var(--primary); }
+.footer-bottom { border-top: 1px solid var(--border); padding-top: 24px; display: flex; align-items: center; justify-content: space-between; font-size: 13px; color: var(--text3); }
+
+/* ===== ADMIN DASHBOARD ===== */
+.admin-layout {
+  display: grid; grid-template-columns: 250px 1fr;
+  min-height: calc(100vh - var(--nav-h));
+}
+.admin-sidebar {
+  background: var(--surface); border-right: 1px solid var(--border);
+  padding: 20px 0;
+  position: sticky; top: var(--nav-h);
+  height: calc(100vh - var(--nav-h)); overflow-y: auto;
+}
+.adm-nav-sec {
+  padding: 8px 18px; font-size: 10px; font-weight: 700; color: var(--text3);
+  text-transform: uppercase; letter-spacing: 1.5px; margin: 14px 0 4px;
+}
+.adm-nav-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 11px 18px; cursor: pointer; font-size: 14px;
+  font-weight: 500; color: var(--text2);
+  border-left: 3px solid transparent; transition: var(--transition);
+}
+.adm-nav-item:hover { color: var(--text); background: var(--bg); }
+.adm-nav-item.active { color: var(--primary); border-left-color: var(--primary); background: rgba(13,115,119,0.06); }
+.adm-nav-item i { width: 16px; font-size: 14px; flex-shrink: 0; }
+.admin-main { padding: 28px; background: var(--bg); }
+.admin-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+.admin-title { font-family: var(--font-display); font-size: 26px; font-weight: 800; }
+.stat-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin-bottom: 24px; }
+.stat-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius2); padding: 20px; transition: var(--transition);
+}
+.stat-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: var(--border2); }
+.stat-icon {
+  width: 46px; height: 46px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center; font-size: 18px; margin-bottom: 14px;
+}
+.stat-val { font-family: var(--font-display); font-size: 28px; font-weight: 800; margin-bottom: 2px; }
+.stat-lbl { font-size: 13px; color: var(--text3); }
+.stat-chg { font-size: 12px; margin-top: 6px; font-weight: 600; }
+.up { color: #059669; } .dn { color: #dc2626; }
+.admin-table {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius2); overflow: hidden; margin-bottom: 20px;
+}
+.table-hdr { padding: 16px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+.table-hdr-title { font-family: var(--font-display); font-weight: 700; font-size: 15px; }
+table { width: 100%; border-collapse: collapse; }
+th { padding: 11px 16px; text-align: left; font-size: 11px; font-weight: 700; color: var(--text3); text-transform: uppercase; letter-spacing: 0.5px; background: var(--bg); border-bottom: 1px solid var(--border); }
+td { padding: 13px 16px; font-size: 13px; border-bottom: 1px solid var(--border); color: var(--text2); }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: var(--bg); }
+.td-name { font-weight: 600; color: var(--text); }
+.td-mono { font-family: var(--font-mono); }
+.admin-panel {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius2); padding: 24px; margin-bottom: 18px;
+}
+.adm-panel-title { font-family: var(--font-display); font-size: 16px; font-weight: 700; margin-bottom: 18px; display: flex; align-items: center; gap: 8px; }
+.adm-panel-title i { color: var(--primary); }
+.mini-chart { display: flex; align-items: flex-end; gap: 4px; height: 64px; margin: 12px 0; }
+.mini-bar { flex: 1; background: rgba(13,115,119,0.15); border-radius: 4px 4px 0 0; min-width: 8px; transition: var(--transition); cursor: pointer; }
+.mini-bar:hover { background: var(--primary); }
+.mini-bar.peak { background: var(--primary); }
+.chart-labels { display: flex; justify-content: space-between; font-size: 10px; color: var(--text3); font-family: var(--font-mono); }
+
+/* ===== CHAT / AI ===== */
+.chat-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.5); backdrop-filter: blur(6px);
+  z-index: 4000; display: flex; align-items: flex-end; justify-content: flex-end;
+  padding: 80px 20px 20px;
+  opacity: 0; pointer-events: none; transition: opacity 0.3s;
+}
+.chat-overlay.open { opacity: 1; pointer-events: all; }
+.chat-panel {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 24px; width: 360px; height: 520px;
+  display: flex; flex-direction: column;
+  box-shadow: var(--shadow2);
+  transform: translateY(20px); transition: transform 0.3s;
+}
+.chat-overlay.open .chat-panel { transform: translateY(0); }
+.chat-header {
+  padding: 16px 20px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 12px;
+}
+.ai-avatar {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 18px; flex-shrink: 0;
+}
+.chat-title { font-weight: 700; font-size: 15px; }
+.chat-sub { font-size: 12px; color: var(--text3); }
+.chat-close { margin-left: auto; width: 30px; height: 30px; background: var(--bg); border-radius: 8px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text3); font-size: 14px; transition: var(--transition); }
+.chat-close:hover { color: var(--text); }
+.chat-messages { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.chat-msg { max-width: 80%; padding: 10px 14px; border-radius: 16px; font-size: 14px; line-height: 1.5; }
+.chat-msg.bot { background: var(--bg); color: var(--text); border-bottom-left-radius: 4px; align-self: flex-start; }
+.chat-msg.user { background: var(--primary); color: #fff; border-bottom-right-radius: 4px; align-self: flex-end; }
+.chat-input-area { padding: 14px; border-top: 1px solid var(--border); display: flex; gap: 8px; }
+.chat-input-area input { flex: 1; padding: 10px 14px; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; color: var(--text); font-family: inherit; font-size: 13px; outline: none; }
+.chat-input-area input:focus { border-color: var(--primary); }
+.chat-send { width: 38px; height: 38px; background: var(--primary); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 14px; cursor: pointer; transition: var(--transition); flex-shrink: 0; }
+.chat-send:hover { background: var(--primary-dark); }
+
+/* CHAT FAB */
+#chat-fab {
+  position: fixed; bottom: 90px; right: 20px;
+  width: 54px; height: 54px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 22px; cursor: pointer; z-index: 3000;
+  box-shadow: 0 6px 24px rgba(13,115,119,0.4);
+  transition: var(--transition);
+}
+#chat-fab:hover { transform: scale(1.1); }
+@media (max-width: 768px) {
+  #chat-fab { bottom: calc(var(--bottom-nav-h) + 80px); right: 14px; }
+  .chat-panel { width: calc(100vw - 28px); }
+}
+
+/* ===== EMERGENCY PAGE ===== */
+.emergency-banner {
+  background: linear-gradient(135deg, #dc2626, #ef4444);
+  color: #fff; padding: 20px 24px;
+  border-radius: var(--radius2); margin-bottom: 24px;
+  display: flex; align-items: center; gap: 16px;
+}
+.emerg-icon { font-size: 36px; flex-shrink: 0; }
+.emerg-text h3 { font-family: var(--font-display); font-size: 20px; font-weight: 800; margin-bottom: 4px; }
+.emerg-text p { font-size: 14px; opacity: 0.9; }
+.emerg-call-btn { margin-left: auto; padding: 12px 24px; background: #fff; color: #dc2626; border-radius: 12px; font-size: 15px; font-weight: 700; transition: var(--transition); white-space: nowrap; }
+.emerg-call-btn:hover { background: rgba(255,255,255,0.9); transform: scale(1.02); }
+.emerg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+.emerg-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius2); padding: 20px; text-align: center; transition: var(--transition);
+}
+.emerg-card:hover { border-color: var(--accent); box-shadow: 0 4px 20px rgba(255,107,107,0.15); }
+.emerg-card .icon { font-size: 36px; margin-bottom: 10px; }
+.emerg-card h4 { font-family: var(--font-display); font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+.emerg-card p { font-size: 13px; color: var(--text3); margin-bottom: 12px; }
+.emerg-num { font-family: var(--font-mono); font-size: 20px; font-weight: 700; color: var(--accent); }
+
+/* ===== HEALTH TIPS / BLOG ===== */
+.blog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+.blog-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius2); overflow: hidden; transition: var(--transition); cursor: pointer;
+}
+.blog-card:hover { transform: translateY(-3px); box-shadow: var(--shadow2); border-color: var(--border2); }
+.blog-img {
+  height: 160px;
+  background: linear-gradient(135deg, rgba(13,115,119,0.08), rgba(50,224,196,0.1));
+  display: flex; align-items: center; justify-content: center; font-size: 52px;
+}
+.blog-body { padding: 18px; }
+.blog-tag { display: inline-flex; padding: 3px 10px; background: rgba(13,115,119,0.08); border-radius: 100px; font-size: 11px; font-weight: 600; color: var(--primary); margin-bottom: 8px; }
+.blog-title { font-family: var(--font-display); font-size: 16px; font-weight: 700; margin-bottom: 6px; line-height: 1.3; }
+.blog-desc { font-size: 13px; color: var(--text2); line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.blog-meta { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 12px; color: var(--text3); }
+
+/* ===== CONTACT PAGE ===== */
+.contact-layout { max-width: 960px; margin: 0 auto; padding: 48px 24px 80px; display: grid; grid-template-columns: 1fr 360px; gap: 40px; }
+.contact-info-item { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 22px; }
+.contact-icon { width: 44px; height: 44px; background: rgba(13,115,119,0.08); border: 1px solid var(--border2); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--primary); font-size: 16px; flex-shrink: 0; }
+.contact-info-text h4 { font-weight: 600; font-size: 14px; margin-bottom: 2px; }
+.contact-info-text p { font-size: 13px; color: var(--text3); }
+
+/* ===== TOAST ===== */
+#toast-container { position: fixed; top: 80px; right: 20px; z-index: 9000; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
+.toast { background: var(--surface); border: 1px solid var(--border); border-radius: 13px; padding: 12px 16px; display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; box-shadow: var(--shadow); animation: slideIn 0.3s ease; pointer-events: all; max-width: 320px; }
+.toast.success { border-color: rgba(13,115,119,0.3); }
+.toast.success i { color: var(--primary); }
+.toast.error i { color: var(--accent); }
+@keyframes slideIn { from { opacity: 0; transform: translateX(100px); } to { opacity: 1; transform: translateX(0); } }
+
+/* ===== MODAL ===== */
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(8px); z-index: 5000; display: flex; align-items: center; justify-content: center; padding: 20px; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+.modal-card { background: var(--surface); border: 1px solid var(--border); border-radius: 28px; padding: 32px; width: 100%; max-width: 500px; box-shadow: var(--shadow2); transform: scale(0.95); transition: transform 0.3s; }
+.modal-overlay.open .modal-card { transform: scale(1); }
+.modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+.modal-title { font-family: var(--font-display); font-size: 20px; font-weight: 800; }
+.modal-close { width: 32px; height: 32px; background: var(--bg); border-radius: 9px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text3); font-size: 14px; transition: var(--transition); }
+.modal-close:hover { color: var(--text); }
+
+/* ===== SETTINGS TOGGLE ===== */
+.toggle { width: 44px; height: 24px; background: var(--bg3); border-radius: 12px; position: relative; cursor: pointer; transition: var(--transition); flex-shrink: 0; }
+.toggle.on { background: var(--primary); }
+.toggle::after { content: ''; position: absolute; width: 18px; height: 18px; background: #fff; border-radius: 50%; top: 3px; left: 3px; transition: var(--transition); }
+.toggle.on::after { transform: translateX(20px); }
+.settings-item { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid var(--border); }
+.settings-item:last-child { border-bottom: none; }
+.settings-item-info h4 { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+.settings-item-info p { font-size: 12px; color: var(--text3); }
+
+/* ===== BREADCRUMB ===== */
+.breadcrumb { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text3); margin-bottom: 20px; }
+.breadcrumb a { color: var(--text2); transition: var(--transition); }
+.breadcrumb a:hover { color: var(--primary); }
+.breadcrumb i { font-size: 9px; }
+
+/* ===== FEATURE STRIP ===== */
+.feature-strip { background: var(--primary); padding: 18px 0; overflow: hidden; }
+.feature-strip-inner { display: flex; gap: 56px; animation: marquee 25s linear infinite; white-space: nowrap; }
+.feature-item { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.9); flex-shrink: 0; }
+.feature-item i { color: var(--secondary); }
+@keyframes marquee { 0%{transform:translateX(0)}100%{transform:translateX(-50%)} }
+
+/* ===== MOBILE OVERRIDES ===== */
+@media (max-width: 768px) {
+  section { padding: 48px 0; }
+  .hero-content { grid-template-columns: 1fr; gap: 28px; }
+  .hero-visual { display: none; }
+  .hero { min-height: auto; padding: 28px 0; }
+  .listing-layout { grid-template-columns: 1fr; }
+  .filter-panel { position: static; display: none; }
+  .filter-panel.open { display: block; }
+  .detail-layout { grid-template-columns: 1fr; }
+  .booking-card { position: static; }
+  .appt-layout { grid-template-columns: 1fr; }
+  .summary-card { position: static; }
+  .profile-layout { grid-template-columns: 1fr; }
+  .profile-sidebar-card { position: static; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px; }
+  .admin-layout { grid-template-columns: 1fr; }
+  .admin-sidebar { display: none; }
+  .form-row { grid-template-columns: 1fr; }
+  .contact-layout { grid-template-columns: 1fr; }
+  .hero-stats { gap: 20px; }
+  .hero-ctas { flex-direction: column; }
+  .hero-ctas button, .hero-ctas a { width: 100%; justify-content: center; }
+  .doctors-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .stat-cards { grid-template-columns: 1fr 1fr; }
+  .chat-panel { border-radius: 20px 20px 0 0; }
+  .chat-overlay { align-items: flex-end; justify-content: stretch; padding: 0; }
+  .payment-methods { grid-template-columns: 1fr 1fr; }
+  .med-info-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .doctors-grid { grid-template-columns: 1fr; }
+  .hospitals-grid { grid-template-columns: 1fr; }
+  .testimonials-grid { grid-template-columns: 1fr; }
+  .blog-grid { grid-template-columns: 1fr; }
+  .stat-cards { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .auth-card { padding: 28px 18px; }
+  .emerg-grid { grid-template-columns: 1fr 1fr; }
+}
+input[type=range] { -webkit-appearance: none; height: 4px; background: var(--bg3); border-radius: 2px; outline: none; width: 100%; }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%; background: var(--primary); cursor: pointer; }
+.highlight-box { background: rgba(13,115,119,0.06); border: 1px solid var(--border2); border-radius: 12px; padding: 14px 16px; margin-bottom: 14px; font-size: 14px; color: var(--text2); }
+.highlight-box i { color: var(--primary); margin-right: 6px; }
+</style>
+</head>
+<body>
+
+<!-- ===== TOP NAVBAR ===== -->
+<nav id="top-nav">
+  <div class="nav-inner">
+    <div class="nav-logo" onclick="goPage('home')">
+      <div class="logo-mark"><i class="fas fa-heart-pulse"></i></div>
+      <div class="logo-text">Y & S <span>Care</span></div>
+    </div>
+    <div class="nav-links">
+      <a href="#" class="active" onclick="goPage('home');return false;">Home</a>
+      <a href="#" onclick="goPage('doctors');return false;">Doctors</a>
+      <a href="#" onclick="goPage('hospitals');return false;">Hospitals</a>
+      <a href="#" onclick="goPage('health-tips');return false;">Health Tips</a>
+      <a href="#" onclick="goPage('contact');return false;">Support</a>
+      <a href="#" onclick="goPage('admin');return false;" style="color:var(--accent2)"><i class="fas fa-shield-halved" style="font-size:11px"></i> Admin</a>
+    </div>
+    <div class="nav-actions">
+      <div class="emergency-btn" onclick="showToast('Calling 108 Emergency...','success')">
+        <i class="fas fa-truck-medical"></i> Emergency 108
+      </div>
+      <div class="btn-icon" onclick="toggleTheme()"><i class="fas fa-circle-half-stroke" id="theme-icon"></i></div>
+      <div class="btn-icon" onclick="goPage('appointments')">
+        <i class="fas fa-calendar-check"></i>
+        <span class="badge">2</span>
+      </div>
+      <div class="btn-icon" onclick="goPage('profile')" id="nav-profile-btn" style="display:none"><i class="fas fa-user-circle"></i></div>
+      <button class="btn-secondary" onclick="goPage('login')" id="nav-login-btn"><i class="fas fa-arrow-right-to-bracket"></i> Login</button>
+      <button class="btn-primary" onclick="goPage('signup')" id="nav-signup-btn"><i class="fas fa-user-plus"></i> Register</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== BOTTOM NAV ===== -->
+<div id="bottom-nav">
+  <div class="bottom-nav-inner">
+    <div class="bnav-item active" id="bn-home" onclick="goPage('home');setBnav('home')"><i class="fas fa-house-medical"></i><span>Home</span></div>
+    <div class="bnav-item" id="bn-doctors" onclick="goPage('doctors');setBnav('doctors')"><i class="fas fa-user-doctor"></i><span>Doctors</span></div>
+    <div class="bnav-item" id="bn-appointments" onclick="goPage('appointments');setBnav('appointments')"><i class="fas fa-calendar-check"></i><span>Bookings</span></div>
+    <div class="bnav-item" id="bn-profile" onclick="goPage('profile');setBnav('profile')"><i class="fas fa-user"></i><span>Profile</span></div>
+  </div>
+</div>
+
+<!-- ===== EMERGENCY FAB ===== -->
+<div id="emergency-fab" onclick="showToast('Connecting to Emergency Services...','success')">
+  <i class="fas fa-phone-volume"></i>
+</div>
+
+<!-- ===== AI CHAT FAB ===== -->
+<div id="chat-fab" onclick="openChat()">
+  <i class="fas fa-robot"></i>
+</div>
+
+<!-- ===== AI CHAT PANEL ===== -->
+<div class="chat-overlay" id="chat-overlay">
+  <div class="chat-panel">
+    <div class="chat-header">
+      <div class="ai-avatar"><i class="fas fa-robot"></i></div>
+      <div><div class="chat-title">AI Health Assistant</div><div class="chat-sub">Powered by Y&S Care AI</div></div>
+      <div class="chat-close" onclick="closeChat()"><i class="fas fa-xmark"></i></div>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg bot">👋 Hello! I'm your AI Health Assistant. I can help you with symptom checks, doctor suggestions, and health queries. How can I help you today?</div>
+      <div class="chat-msg bot">You can ask me things like:<br>• "I have a headache and fever"<br>• "Suggest a cardiologist near me"<br>• "What are symptoms of diabetes?"</div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" placeholder="Describe your symptoms..." id="chat-input" onkeydown="if(event.key==='Enter')sendChat()">
+      <div class="chat-send" onclick="sendChat()"><i class="fas fa-paper-plane"></i></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TOAST & MODAL ===== -->
+<div id="toast-container"></div>
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal-card">
+    <div class="modal-header">
+      <div class="modal-title" id="modal-title">Confirm</div>
+      <div class="modal-close" onclick="closeModal()"><i class="fas fa-xmark"></i></div>
+    </div>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<!-- ================================================== -->
+<!-- PAGE: HOME -->
+<!-- ================================================== -->
+<div class="page active" id="page-home">
+  <div class="page-content">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-mesh"></div>
+      <div class="hero-circles"></div>
+      <div class="hero-content">
+        <div>
+          <div class="hero-eyebrow"><div class="dot"></div> India's Trusted Healthcare Platform</div>
+          <h1 class="hero-title">Your Health,<span class="line2">Our <span class="teal">Priority</span></span></h1>
+          <p class="hero-desc">Connect with 1,200+ verified doctors across 40+ specializations. Book appointments, consult online, and manage your health — all in one place.</p>
+          <div class="hero-ctas">
+            <button class="btn-primary" onclick="goPage('doctors')"><i class="fas fa-calendar-plus"></i> Book Appointment</button>
+            <button class="btn-secondary" onclick="openChat()"><i class="fas fa-video"></i> Consult Now</button>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat"><div class="num">1,200+</div><div class="lbl">Verified Doctors</div></div>
+            <div class="hero-stat"><div class="num">85K+</div><div class="lbl">Happy Patients</div></div>
+            <div class="hero-stat"><div class="num">40+</div><div class="lbl">Specializations</div></div>
+            <div class="hero-stat"><div class="num">4.8★</div><div class="lbl">Avg Rating</div></div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-card-main">
+            <div class="doctor-hero-img">👨‍⚕️</div>
+            <div class="availability-dot"><div class="dot"></div> Available Now</div>
+            <div class="hero-card-name">Dr. Anil Sharma</div>
+            <div class="hero-card-spec">Cardiologist • 14 yrs exp</div>
+            <div class="hero-card-stars">★★★★★ 4.9 (284 reviews)</div>
+            <button class="btn-primary" style="width:100%;justify-content:center" onclick="openDoctor(1)"><i class="fas fa-calendar-plus"></i> Book Appointment</button>
+          </div>
+          <div class="floating-card fc-1">
+            <div class="fc-title">Today's Appointments</div>
+            <div class="fc-val">48</div>
+          </div>
+          <div class="floating-card fc-2">
+            <div class="fc-title">Response Time</div>
+            <div class="fc-val">~12 min</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURE STRIP -->
+    <div class="feature-strip">
+      <div class="feature-strip-inner">
+        <div class="feature-item"><i class="fas fa-shield-check"></i> Verified Doctors</div>
+        <div class="feature-item"><i class="fas fa-video"></i> Video Consultation</div>
+        <div class="feature-item"><i class="fas fa-clock"></i> 24/7 Availability</div>
+        <div class="feature-item"><i class="fas fa-file-medical"></i> Digital Prescriptions</div>
+        <div class="feature-item"><i class="fas fa-truck-medical"></i> Emergency Support</div>
+        <div class="feature-item"><i class="fas fa-flask-vial"></i> Lab Test Booking</div>
+        <div class="feature-item"><i class="fas fa-robot"></i> AI Health Assistant</div>
+        <div class="feature-item"><i class="fas fa-lock"></i> Secure & Private</div>
+        <!-- Duplicate for seamless loop -->
+        <div class="feature-item"><i class="fas fa-shield-check"></i> Verified Doctors</div>
+        <div class="feature-item"><i class="fas fa-video"></i> Video Consultation</div>
+        <div class="feature-item"><i class="fas fa-clock"></i> 24/7 Availability</div>
+        <div class="feature-item"><i class="fas fa-file-medical"></i> Digital Prescriptions</div>
+        <div class="feature-item"><i class="fas fa-truck-medical"></i> Emergency Support</div>
+        <div class="feature-item"><i class="fas fa-flask-vial"></i> Lab Test Booking</div>
+        <div class="feature-item"><i class="fas fa-robot"></i> AI Health Assistant</div>
+        <div class="feature-item"><i class="fas fa-lock"></i> Secure & Private</div>
+      </div>
+    </div>
+
+    <!-- SEARCH SECTION -->
+    <section style="padding:40px 0">
+      <div class="container">
+        <div class="section-header"><div class="section-pill"><i class="fas fa-search"></i> Find a Doctor</div><h2 class="section-title">Search by <em>Specialization</em></h2></div>
+        <div class="search-hero" style="max-width:800px;margin:0 auto 32px">
+          <div class="search-input-wrap" style="flex:2">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Search doctor name, specialty...">
+          </div>
+          <select class="search-select">
+            <option>All Specializations</option>
+            <option>Cardiologist</option>
+            <option>Dermatologist</option>
+            <option>Orthopedist</option>
+            <option>Neurologist</option>
+            <option>Pediatrician</option>
+            <option>Gynecologist</option>
+          </select>
+          <select class="search-select">
+            <option>Any City</option>
+            <option>Mumbai</option>
+            <option>Delhi</option>
+            <option>Bangalore</option>
+            <option>Jaipur</option>
+          </select>
+          <button class="btn-primary" onclick="goPage('doctors')"><i class="fas fa-search"></i> Search</button>
+        </div>
+        <div class="spec-chips" style="justify-content:center">
+          <div class="spec-chip active" onclick="toggleChip(this)"><span>🫀</span> Cardiology</div>
+          <div class="spec-chip" onclick="toggleChip(this)"><span>🧠</span> Neurology</div>
+          <div class="spec-chip" onclick="toggleChip(this)"><span>🦴</span> Orthopedics</div>
+          <div class="spec-chip" onclick="toggleChip(this)"><span>👁️</span> Ophthalmology</div>
+          <div class="spec-chip" onclick="toggleChip(this)"><span>🦷</span> Dentistry</div>
+          <div class="spec-chip" onclick="toggleChip(this)"><span>👶</span> Pediatrics</div>
+          <div class="spec-chip" onclick="toggleChip(this)"><span>🌸</span> Gynecology</div>
+          <div class="spec-chip" onclick="toggleChip(this)"><span>🧬</span> Oncology</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED DOCTORS -->
+    <section style="padding-top:0">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-pill"><i class="fas fa-star"></i> Top Rated</div>
+          <h2 class="section-title">Featured <em>Doctors</em></h2>
+          <p class="section-desc">Highly experienced, verified doctors available for in-person and online consultations.</p>
+        </div>
+        <div class="doctors-grid" id="home-doctors-grid"></div>
+        <div style="text-align:center;margin-top:32px">
+          <button class="btn-secondary" onclick="goPage('doctors')" style="padding:12px 32px;font-size:15px"><i class="fas fa-user-doctor"></i> View All Doctors</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOSPITALS -->
+    <section style="background:var(--bg2);padding:80px 0">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-pill"><i class="fas fa-hospital"></i> Clinics & Hospitals</div>
+          <h2 class="section-title">Top <em>Healthcare</em> Centers</h2>
+          <p class="section-desc">Partnered with leading hospitals and clinics across India for seamless care.</p>
+        </div>
+        <div class="hospitals-grid" id="home-hospitals"></div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section>
+      <div class="container">
+        <div class="section-header">
+          <div class="section-pill"><i class="fas fa-quote-left"></i> Patient Stories</div>
+          <h2 class="section-title">What Patients <em>Say</em></h2>
+        </div>
+        <div class="testimonials-grid">
+          <div class="testimonial-card">
+            <div class="t-stars">★★★★★</div>
+            <p class="t-text">"Booked an appointment with a cardiologist in under 2 minutes. The video consultation was seamless. Got my prescription digitally. Outstanding service!"</p>
+            <div class="t-author">
+              <div class="t-avatar" style="background:linear-gradient(135deg,#0D7377,#32E0C4)">R</div>
+              <div><div class="t-name">Riya Sharma</div><div class="t-role">Patient • Mumbai</div></div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="t-stars">★★★★★</div>
+            <p class="t-text">"The AI health chatbot helped me understand my symptoms before the consultation. Dr. Patel was very thorough. Highly recommend Y&S Care!"</p>
+            <div class="t-author">
+              <div class="t-avatar" style="background:linear-gradient(135deg,#7C3AED,#DB2777)">A</div>
+              <div><div class="t-name">Aarav Mehta</div><div class="t-role">Patient • Jaipur</div></div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="t-stars">★★★★☆</div>
+            <p class="t-text">"Emergency feature was a lifesaver. Called an ambulance within minutes. The entire team was responsive and caring. Truly appreciate this platform."</p>
+            <div class="t-author">
+              <div class="t-avatar" style="background:linear-gradient(135deg,#D97706,#F59E0B)">P</div>
+              <div><div class="t-name">Priya Agarwal</div><div class="t-role">Patient • Delhi</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EMERGENCY SECTION PROMO -->
+    <section style="padding:40px 0;background:var(--bg2)">
+      <div class="container">
+        <div class="emergency-banner">
+          <div class="emerg-icon">🚑</div>
+          <div class="emerg-text">
+            <h3>24/7 Emergency Medical Support</h3>
+            <p>Immediate assistance for medical emergencies. Ambulance booking, emergency doctor availability.</p>
+          </div>
+          <button class="emerg-call-btn" onclick="goPage('emergency')"><i class="fas fa-phone-volume"></i> Call 108 Now</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section>
+      <div class="container">
+        <div class="section-header">
+          <div class="section-pill"><i class="fas fa-circle-question"></i> FAQ</div>
+          <h2 class="section-title">Frequently Asked <em>Questions</em></h2>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item open"><div class="faq-q" onclick="toggleFaq(this)">How do I book an appointment? <i class="fas fa-chevron-down"></i></div><div class="faq-a">Search for a doctor by specialization, view their profile, select an available date and time slot, choose in-person or video consultation, and complete payment. You'll receive a confirmation via email and SMS instantly.</div></div>
+          <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Are all doctors verified? <i class="fas fa-chevron-down"></i></div><div class="faq-a">Yes, all doctors on Y&S Care are thoroughly verified. We check their medical registration (MCI/State Medical Council), qualifications, experience, and collect patient feedback regularly.</div></div>
+          <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">How does video consultation work? <i class="fas fa-chevron-down"></i></div><div class="faq-a">After booking a video consultation, you'll receive a secure link 15 minutes before the scheduled time. Click the link to join the call directly from your browser — no app required. Your privacy and data are fully encrypted.</div></div>
+          <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Can I cancel or reschedule my appointment? <i class="fas fa-chevron-down"></i></div><div class="faq-a">Yes. You can cancel or reschedule appointments up to 2 hours before the scheduled time from your My Appointments dashboard. Refunds (for cancellations) are processed within 3-5 business days.</div></div>
+          <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Is my medical data secure? <i class="fas fa-chevron-down"></i></div><div class="faq-a">Absolutely. All patient data is encrypted using AES-256 encryption and stored in compliance with India's DPDP Act. We never share personal medical information without your explicit consent.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <div class="logo"><div class="logo-mark" style="width:32px;height:32px;font-size:14px"><i class="fas fa-heart-pulse"></i></div> Y & S <span style="color:var(--primary)">Care</span></div>
+            <p class="desc">India's trusted digital healthcare platform connecting patients with verified doctors for seamless, secure, and affordable healthcare.</p>
+            <div class="footer-socials">
+              <a class="social-btn" href="#"><i class="fab fa-twitter"></i></a>
+              <a class="social-btn" href="#"><i class="fab fa-facebook"></i></a>
+              <a class="social-btn" href="#"><i class="fab fa-instagram"></i></a>
+              <a class="social-btn" href="#"><i class="fab fa-linkedin"></i></a>
+            </div>
+          </div>
+          <div class="footer-col"><h4>Services</h4><a href="#">Doctor Consultation</a><a href="#">Video Consultation</a><a href="#">Lab Test Booking</a><a href="#">Ambulance Services</a><a href="#">Health Checkups</a></div>
+          <div class="footer-col"><h4>Company</h4><a href="#">About Us</a><a href="#">Our Doctors</a><a href="#">Careers</a><a href="#">Blog</a><a href="#">Press</a></div>
+          <div class="footer-col"><h4>Support</h4><a href="#" onclick="goPage('contact');return false;">Contact Us</a><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Refund Policy</a><a href="#">Emergency Help</a></div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2025 Y & S Care. All rights reserved. | GST: 27AABCY9603R1ZX</span>
+          <span style="font-family:var(--font-mono);font-size:11px">Emergency: 108 | Helpline: 1800-xxx-xxxx</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<!-- ================================================== -->
+<!-- PAGE: DOCTORS -->
+<!-- ================================================== -->
+<div class="page" id="page-doctors">
+  <div class="page-content">
+    <div class="page-header">
+      <div class="container" style="position:relative;z-index:1">
+        <div class="page-header-title">Find a Doctor</div>
+        <div class="page-header-sub">1,200+ verified specialists across 40+ specializations</div>
+        <div class="search-hero" style="margin-top:20px;background:rgba(255,255,255,0.15);border-color:rgba(255,255,255,0.25)">
+          <div class="search-input-wrap" style="flex:2;background:rgba(255,255,255,0.2);border-color:rgba(255,255,255,0.3)">
+            <i class="fas fa-search" style="color:rgba(255,255,255,0.7)"></i>
+            <input type="text" placeholder="Doctor name, specialty, condition..." style="color:#fff" id="doc-search" oninput="filterDoctors()">
+          </div>
+          <select class="search-select" style="background:rgba(255,255,255,0.15);border-color:rgba(255,255,255,0.3);color:#fff">
+            <option>All Cities</option><option>Mumbai</option><option>Delhi</option><option>Bangalore</option><option>Jaipur</option>
+          </select>
+          <button class="btn-primary" style="background:#fff;color:var(--primary)" onclick="filterDoctors()"><i class="fas fa-search"></i> Search</button>
+        </div>
+      </div>
+    </div>
+    <div class="listing-layout">
+      <!-- Filter Sidebar -->
+      <div class="filter-panel" id="filter-panel">
+        <div class="filter-card">
+          <div class="filter-head"><i class="fas fa-tag"></i> Specialization</div>
+          <div class="filter-opt selected" onclick="toggleFilter(this)"><span>All Specializations</span><span class="fcnt">1200</span></div>
+          <div class="filter-opt" onclick="toggleFilter(this)"><span>🫀 Cardiology</span><span class="fcnt">120</span></div>
+          <div class="filter-opt" onclick="toggleFilter(this)"><span>🧠 Neurology</span><span class="fcnt">84</span></div>
+          <div class="filter-opt" onclick="toggleFilter(this)"><span>🦴 Orthopedics</span><span class="fcnt">96</span></div>
+          <div class="filter-opt" onclick="toggleFilter(this)"><span>👶 Pediatrics</span><span class="fcnt">140</span></div>
+          <div class="filter-opt" onclick="toggleFilter(this)"><span>🌸 Gynecology</span><span class="fcnt">108</span></div>
+          <div class="filter-opt" onclick="toggleFilter(this)"><span>🔬 Dermatology</span><span class="fcnt">76</span></div>
+        </div>
+        <div class="filter-card">
+          <div class="filter-head"><i class="fas fa-indian-rupee-sign"></i> Consultation Fee</div>
+          <div class="range-slider">
+            <input type="range" min="100" max="5000" value="5000" oninput="document.getElementById('fee-label').textContent='₹'+parseInt(this.value).toLocaleString()">
+            <div class="range-labels"><span>₹100</span><span id="fee-label">₹5,000</span></div>
+          </div>
+        </div>
+        <div class="filter-card">
+          <div class="filter-head"><i class="fas fa-star"></i> Rating</div>
+          <div class="filter-opt" onclick="toggleFilter(this)"><span>★★★★★ 5.0</span><span class="fcnt">42</span></div>
+          <div class="filter-opt selected" onclick="toggleFilter(this)"><span>★★★★☆ 4.0+</span><span class="fcnt">384</span></div>
+          <div class="filter-opt" onclick="toggleFilter(this)"><span>★★★☆☆ 3.0+</span><span class="fcnt">820</span></div>
+        </div>
+        <div class="filter-card">
+          <div class="filter-head"><i class="fas fa-clock"></i> Availability</div>
+          <div class="filter-opt" onclick="toggleFilter(this)"><span>Available Today</span></div>
+          <div class="filter-opt" onclick="toggleFilter(this)"><span>Available This Week</span></div>
+          <div class="filter-opt" onclick="toggleFilter(this)"><span>Video Consultation</span></div>
+        </div>
+        <div class="filter-card">
+          <div class="filter-head"><i class="fas fa-briefcase-medical"></i> Experience</div>
+          <div class="filter-opt" onclick="toggleFilter(this)"><span>5+ Years</span><span class="fcnt">640</span></div>
+          <div class="filter-opt selected" onclick="toggleFilter(this)"><span>10+ Years</span><span class="fcnt">380</span></div>
+          <div class="filter-opt" onclick="toggleFilter(this)"><span>15+ Years</span><span class="fcnt">220</span></div>
+        </div>
+      </div>
+      <!-- Doctors Grid -->
+      <div>
+        <div class="toolbar">
+          <div class="result-info" id="doc-result-info">Showing <b>8</b> doctors</div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <button class="btn-ghost" style="padding:8px 12px;font-size:13px" onclick="document.getElementById('filter-panel').classList.toggle('open')" id="filter-toggle"><i class="fas fa-sliders"></i> Filters</button>
+            <select class="sort-select">
+              <option>Most Relevant</option>
+              <option>Rating: High to Low</option>
+              <option>Fee: Low to High</option>
+              <option>Experience: High</option>
+              <option>Availability</option>
+            </select>
+          </div>
+        </div>
+        <div class="spec-chips">
+          <div class="spec-chip active" onclick="toggleChip(this)">All</div>
+          <div class="spec-chip" onclick="toggleChip(this)">🫀 Cardiology</div>
+          <div class="spec-chip" onclick="toggleChip(this)">🧠 Neurology</div>
+          <div class="spec-chip" onclick="toggleChip(this)">🦴 Orthopedics</div>
+          <div class="spec-chip" onclick="toggleChip(this)">👶 Pediatrics</div>
+          <div class="spec-chip" onclick="toggleChip(this)">📹 Video Only</div>
+        </div>
+        <div class="doctors-grid" id="all-doctors-grid"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================== -->
+<!-- PAGE: DOCTOR DETAIL -->
+<!-- ================================================== -->
+<div class="page" id="page-doctor-detail">
+  <div class="page-content">
+    <div style="max-width:1200px;margin:0 auto;padding:24px 24px 0">
+      <div class="breadcrumb">
+        <a href="#" onclick="goPage('home');return false;">Home</a>
+        <i class="fas fa-chevron-right"></i>
+        <a href="#" onclick="goPage('doctors');return false;">Doctors</a>
+        <i class="fas fa-chevron-right"></i>
+        <span id="detail-doc-name">Doctor</span>
+      </div>
+    </div>
+    <div class="detail-layout">
+      <!-- Left Panel -->
+      <div>
+        <div class="doc-profile-card">
+          <div class="doc-profile-header">
+            <div class="doc-profile-img" id="detail-doc-img">👨‍⚕️</div>
+            <div class="doc-profile-info">
+              <div class="doc-name" id="detail-name">Dr. Name</div>
+              <div class="spec" id="detail-spec">Specialization</div>
+              <div class="qual" id="detail-qual">Qualification</div>
+              <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+                <div class="availability-dot"><div class="dot"></div> <span id="detail-avail">Available</span></div>
+                <div style="font-size:13px;color:var(--text3);display:flex;align-items:center;gap:4px"><i class="fas fa-location-dot" style="color:var(--primary)"></i> <span id="detail-loc">Location</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="doc-meta-grid">
+            <div class="doc-meta-item"><div class="mval" id="dm-exp">14 yrs</div><div class="mlbl">Experience</div></div>
+            <div class="doc-meta-item"><div class="mval" id="dm-rating">4.9</div><div class="mlbl">Rating</div></div>
+            <div class="doc-meta-item"><div class="mval" id="dm-patients">2.4K</div><div class="mlbl">Patients</div></div>
+            <div class="doc-meta-item"><div class="mval" id="dm-reviews">284</div><div class="mlbl">Reviews</div></div>
+          </div>
+        </div>
+        <div class="doc-profile-card">
+          <div class="tabs-nav">
+            <button class="tab-btn active" onclick="switchTab(this,'about')">About</button>
+            <button class="tab-btn" onclick="switchTab(this,'schedule')">Schedule</button>
+            <button class="tab-btn" onclick="switchTab(this,'reviews')">Reviews</button>
+          </div>
+          <div class="tab-panel active" id="tab-about">
+            <p style="font-size:14px;color:var(--text2);line-height:1.8;margin-bottom:16px" id="detail-about"></p>
+            <h4 style="font-weight:700;margin-bottom:10px;font-size:14px">Expertise</h4>
+            <div style="display:flex;flex-wrap:wrap;gap:6px" id="detail-expertise"></div>
+          </div>
+          <div class="tab-panel" id="tab-schedule">
+            <p style="font-size:13px;color:var(--text3);margin-bottom:14px">Select a time slot for your appointment</p>
+            <h4 style="font-weight:700;margin-bottom:8px;font-size:13px;color:var(--text3)">MORNING</h4>
+            <div class="time-slots" style="margin-bottom:16px">
+              <div class="slot" onclick="selectSlot(this)">9:00 AM</div>
+              <div class="slot selected" onclick="selectSlot(this)">9:30 AM</div>
+              <div class="slot" onclick="selectSlot(this)">10:00 AM</div>
+              <div class="slot unavailable">10:30 AM</div>
+              <div class="slot" onclick="selectSlot(this)">11:00 AM</div>
+              <div class="slot" onclick="selectSlot(this)">11:30 AM</div>
+            </div>
+            <h4 style="font-weight:700;margin-bottom:8px;font-size:13px;color:var(--text3)">AFTERNOON</h4>
+            <div class="time-slots">
+              <div class="slot unavailable">2:00 PM</div>
+              <div class="slot" onclick="selectSlot(this)">2:30 PM</div>
+              <div class="slot" onclick="selectSlot(this)">3:00 PM</div>
+              <div class="slot" onclick="selectSlot(this)">4:00 PM</div>
+              <div class="slot unavailable">4:30 PM</div>
+              <div class="slot" onclick="selectSlot(this)">5:00 PM</div>
+            </div>
+          </div>
+          <div class="tab-panel" id="tab-reviews">
+            <div style="display:flex;flex-direction:column;gap:14px">
+              <div style="background:var(--bg);border-radius:12px;padding:14px">
+                <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+                  <div style="width:32px;height:32px;background:linear-gradient(135deg,var(--primary),var(--secondary));border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px">R</div>
+                  <div><div style="font-weight:600;font-size:13px">Riya S.</div><div style="color:#F59E0B;font-size:11px">★★★★★</div></div>
+                  <div style="margin-left:auto;font-size:11px;color:var(--text3)">2 days ago</div>
+                </div>
+                <p style="font-size:13px;color:var(--text2);line-height:1.6">"Excellent doctor. Very thorough diagnosis and explained everything clearly. Highly recommend!"</p>
+              </div>
+              <div style="background:var(--bg);border-radius:12px;padding:14px">
+                <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+                  <div style="width:32px;height:32px;background:linear-gradient(135deg,#7C3AED,#EC4899);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px">A</div>
+                  <div><div style="font-weight:600;font-size:13px">Amit K.</div><div style="color:#F59E0B;font-size:11px">★★★★☆</div></div>
+                  <div style="margin-left:auto;font-size:11px;color:var(--text3)">1 week ago</div>
+                </div>
+                <p style="font-size:13px;color:var(--text2);line-height:1.6">"Video consultation was smooth. Good advice given for my heart condition. Will visit again."</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Booking Card -->
+      <div class="booking-card">
+        <div style="font-family:var(--font-mono);font-size:12px;color:var(--text3);margin-bottom:4px">CONSULTATION FEE</div>
+        <div class="booking-fee" id="detail-fee">₹800</div>
+        <div style="font-size:12px;color:var(--text3);margin-bottom:16px">+ ₹100 platform fee</div>
+        <div class="consult-type-btns">
+          <div class="consult-btn active" onclick="selectConsultType(this)"><i class="fas fa-hospital-user"></i>In-Person</div>
+          <div class="consult-btn" onclick="selectConsultType(this)"><i class="fas fa-video"></i>Video Call</div>
+          <div class="consult-btn" onclick="selectConsultType(this)"><i class="fas fa-comment-medical"></i>Chat</div>
+        </div>
+        <div style="font-size:12px;font-weight:700;color:var(--text3);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.5px">Select Date</div>
+        <div class="date-picker">
+          <div class="date-pill" onclick="selectDate(this)"><div class="day">MON</div><div class="date">06</div></div>
+          <div class="date-pill active" onclick="selectDate(this)"><div class="day">TUE</div><div class="date">07</div></div>
+          <div class="date-pill" onclick="selectDate(this)"><div class="day">WED</div><div class="date">08</div></div>
+          <div class="date-pill" onclick="selectDate(this)"><div class="day">THU</div><div class="date">09</div></div>
+          <div class="date-pill" onclick="selectDate(this)"><div class="day">FRI</div><div class="date">10</div></div>
+          <div class="date-pill" onclick="selectDate(this)"><div class="day">SAT</div><div class="date">11</div></div>
+        </div>
+        <div style="font-size:12px;font-weight:700;color:var(--text3);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.5px">Select Time</div>
+        <div class="time-slots" style="grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:16px">
+          <div class="slot" onclick="selectSlot(this)">9:30 AM</div>
+          <div class="slot selected" onclick="selectSlot(this)">10:00 AM</div>
+          <div class="slot" onclick="selectSlot(this)">11:00 AM</div>
+          <div class="slot unavailable">2:00 PM</div>
+          <div class="slot" onclick="selectSlot(this)">3:00 PM</div>
+          <div class="slot" onclick="selectSlot(this)">5:00 PM</div>
+        </div>
+        <div class="highlight-box"><i class="fas fa-circle-info"></i> <b>10 slots remaining</b> for today. Book now to confirm!</div>
+        <button class="btn-primary" style="width:100%;justify-content:center;padding:14px;font-size:15px;border-radius:14px;margin-bottom:10px" onclick="goPage('book-appointment')"><i class="fas fa-calendar-check"></i> Book Appointment</button>
+        <button class="btn-secondary" style="width:100%;justify-content:center;padding:12px;font-size:14px;border-radius:14px" onclick="showToast('Video consultation room created!','success')"><i class="fas fa-video"></i> Start Video Consult</button>
+        <div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px">
+          <i class="fas fa-shield-check" style="color:var(--primary);font-size:13px"></i>
+          <span style="font-size:12px;color:var(--text3)">Free cancellation up to 2 hours</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================== -->
+<!-- PAGE: BOOK APPOINTMENT -->
+<!-- ================================================== -->
+<div class="page" id="page-book-appointment">
+  <div class="page-content">
+    <div class="page-header"><div class="container" style="position:relative;z-index:1"><div class="page-header-title">Book Appointment</div><div class="page-header-sub">Complete your booking in a few simple steps</div></div></div>
+    <div class="appt-layout">
+      <div>
+        <div class="appt-section">
+          <div class="appt-section-title"><div class="step-badge">1</div> Patient Information</div>
+          <div class="form-row">
+            <div class="form-group"><label>First Name</label><input type="text" value="Rahul"></div>
+            <div class="form-group"><label>Last Name</label><input type="text" value="Verma"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Phone</label><input type="tel" value="+91 98765 43210"></div>
+            <div class="form-group"><label>Email</label><input type="email" value="rahul@example.com"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Age</label><input type="number" value="32"></div>
+            <div class="form-group"><label>Gender</label><select><option>Male</option><option>Female</option><option>Other</option></select></div>
+          </div>
+          <div class="form-group"><label>Reason for Visit</label><textarea rows="3" placeholder="Briefly describe your symptoms or reason for the appointment..."></textarea></div>
+        </div>
+        <div class="appt-section">
+          <div class="appt-section-title"><div class="step-badge">2</div> Payment Method</div>
+          <div class="payment-methods">
+            <div class="pay-method active" onclick="selectPayment(this)"><i class="fas fa-indian-rupee-sign"></i><span>Razorpay</span></div>
+            <div class="pay-method" onclick="selectPayment(this)"><i class="fab fa-stripe"></i><span>Stripe</span></div>
+            <div class="pay-method" onclick="selectPayment(this)"><i class="fab fa-paypal"></i><span>PayPal</span></div>
+          </div>
+          <div class="form-group"><label>Card Number</label><input type="text" placeholder="4242 4242 4242 4242"></div>
+          <div class="form-row">
+            <div class="form-group"><label>Expiry</label><input type="text" placeholder="MM/YY"></div>
+            <div class="form-group"><label>CVV</label><input type="text" placeholder="•••"></div>
+          </div>
+        </div>
+        <div class="appt-section">
+          <div class="appt-section-title"><div class="step-badge">3</div> Apply Coupon</div>
+          <div class="coupon-row">
+            <input type="text" placeholder="Enter coupon code..." id="coupon-input">
+            <button class="btn-secondary" onclick="applyCoupon()" style="white-space:nowrap">Apply</button>
+          </div>
+          <div id="coupon-msg" style="font-size:12px;margin-top:6px"></div>
+        </div>
+      </div>
+      <!-- Summary -->
+      <div class="summary-card">
+        <div class="summary-title">Booking Summary</div>
+        <div style="background:var(--bg);border-radius:14px;padding:14px;margin-bottom:14px;display:flex;align-items:center;gap:12px">
+          <div style="width:50px;height:50px;background:linear-gradient(135deg,rgba(13,115,119,0.1),rgba(50,224,196,0.15));border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0">👨‍⚕️</div>
+          <div><div style="font-weight:700;font-size:14px" id="bs-doc-name">Dr. Anil Sharma</div><div style="font-size:12px;color:var(--text3)">Cardiologist</div><div style="font-size:12px;color:var(--primary);font-weight:600;margin-top:2px"><i class="fas fa-calendar"></i> Tue, 7 Jan • 10:00 AM</div></div>
+        </div>
+        <div class="summary-row"><span>Consultation Fee</span><span class="val">₹800</span></div>
+        <div class="summary-row"><span>Platform Fee</span><span class="val">₹100</span></div>
+        <div class="summary-row"><span>Coupon Discount</span><span class="val" style="color:var(--primary)" id="bs-discount">-₹0</span></div>
+        <div class="summary-row"><span>GST (18%)</span><span class="val">₹162</span></div>
+        <div class="summary-row total"><span>Total</span><span class="val" id="bs-total">₹1,062</span></div>
+        <button class="btn-primary" onclick="confirmBooking()" style="width:100%;justify-content:center;padding:14px;font-size:15px;border-radius:13px;margin-top:16px"><i class="fas fa-lock"></i> Confirm & Pay ₹1,062</button>
+        <div style="display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;font-size:12px;color:var(--text3)"><i class="fas fa-shield-check" style="color:var(--primary)"></i> SSL Secured | Razorpay</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================== -->
+<!-- PAGE: APPOINTMENTS -->
+<!-- ================================================== -->
+<div class="page" id="page-appointments">
+  <div class="page-content">
+    <div class="page-header"><div class="container" style="position:relative;z-index:1"><div class="page-header-title">My Appointments</div><div class="page-header-sub">Manage your bookings, prescriptions & reports</div></div></div>
+    <div class="my-appt-layout">
+      <div class="tabs-nav" style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:4px;margin-bottom:20px;width:fit-content">
+        <button class="tab-btn active" onclick="switchApptTab(this,'upcoming')" style="border-radius:10px;border-bottom:none;padding:8px 16px">Upcoming (2)</button>
+        <button class="tab-btn" onclick="switchApptTab(this,'history')" style="border-radius:10px;border-bottom:none;padding:8px 16px">History (8)</button>
+      </div>
+      <div id="tab-upcoming-appts" class="tab-panel active" id="appts-upcoming">
+        <div id="upcoming-appts-list"></div>
+      </div>
+      <div id="tab-history-appts" class="tab-panel">
+        <div id="history-appts-list"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================== -->
+<!-- PAGE: HOSPITALS -->
+<!-- ================================================== -->
+<div class="page" id="page-hospitals">
+  <div class="page-content">
+    <div class="page-header"><div class="container" style="position:relative;z-index:1"><div class="page-header-title">Hospitals & Clinics</div><div class="page-header-sub">Find the best healthcare centers near you</div></div></div>
+    <div class="container" style="padding:32px 24px 60px">
+      <div class="search-hero" style="margin-bottom:28px;max-width:600px">
+        <div class="search-input-wrap" style="flex:1"><i class="fas fa-search"></i><input type="text" placeholder="Search hospital or clinic..."></div>
+        <button class="btn-primary" onclick="showToast('Searching hospitals...','success')"><i class="fas fa-search"></i> Search</button>
+      </div>
+      <div class="hospitals-grid" id="all-hospitals-grid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================== -->
+<!-- PAGE: HEALTH TIPS -->
+<!-- ================================================== -->
+<div class="page" id="page-health-tips">
+  <div class="page-content">
+    <div class="page-header"><div class="container" style="position:relative;z-index:1"><div class="page-header-title">Health Tips & Blog</div><div class="page-header-sub">Expert advice from verified medical professionals</div></div></div>
+    <div class="container" style="padding:36px 24px 60px">
+      <div class="spec-chips" style="margin-bottom:28px">
+        <div class="spec-chip active" onclick="toggleChip(this)">All</div>
+        <div class="spec-chip" onclick="toggleChip(this)">Heart Health</div>
+        <div class="spec-chip" onclick="toggleChip(this)">Mental Health</div>
+        <div class="spec-chip" onclick="toggleChip(this)">Nutrition</div>
+        <div class="spec-chip" onclick="toggleChip(this)">Fitness</div>
+        <div class="spec-chip" onclick="toggleChip(this)">Child Care</div>
+        <div class="spec-chip" onclick="toggleChip(this)">Women's Health</div>
+      </div>
+      <div class="blog-grid" id="blog-grid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================== -->
+<!-- PAGE: EMERGENCY -->
+<!-- ================================================== -->
+<div class="page" id="page-emergency">
+  <div class="page-content">
+    <div class="page-header" style="background:linear-gradient(135deg,#991B1B,#DC2626)"><div class="container" style="position:relative;z-index:1"><div class="page-header-title"><i class="fas fa-truck-medical"></i> Emergency Services</div><div class="page-header-sub">24/7 Emergency Medical Assistance</div></div></div>
+    <div class="container" style="padding:32px 24px 60px">
+      <div class="emergency-banner">
+        <div class="emerg-icon">🚨</div>
+        <div class="emerg-text"><h3>Medical Emergency? Call Immediately</h3><p>Our emergency team is available 24/7. Don't wait — call now.</p></div>
+        <button class="emerg-call-btn" onclick="showToast('Calling 108...','success')"><i class="fas fa-phone-volume"></i> Call 108</button>
+      </div>
+      <h3 style="font-family:var(--font-display);font-size:22px;font-weight:800;margin-bottom:20px">Emergency Services</h3>
+      <div class="emerg-grid">
+        <div class="emerg-card"><div class="icon">🚑</div><h4>Ambulance</h4><p>24/7 ambulance service</p><div class="emerg-num">108</div><button class="btn-accent" style="width:100%;justify-content:center;margin-top:12px" onclick="showToast('Ambulance dispatched!','success')"><i class="fas fa-phone"></i> Call Now</button></div>
+        <div class="emerg-card"><div class="icon">🏥</div><h4>Nearest Hospital</h4><p>Find emergency care near you</p><div class="emerg-num" style="font-size:14px;color:var(--primary)">0.8 km away</div><button class="btn-primary" style="width:100%;justify-content:center;margin-top:12px" onclick="showToast('Navigating to SMS Hospital...','success')"><i class="fas fa-location-dot"></i> Navigate</button></div>
+        <div class="emerg-card"><div class="icon">👨‍⚕️</div><h4>Emergency Doctor</h4><p>Immediate video consultation</p><div class="emerg-num" style="font-size:14px;color:#059669">Available Now</div><button class="btn-primary" style="width:100%;justify-content:center;margin-top:12px" onclick="showToast('Connecting to emergency doctor...','success')"><i class="fas fa-video"></i> Consult Now</button></div>
+        <div class="emerg-card"><div class="icon">🩸</div><h4>Blood Bank</h4><p>Emergency blood supply</p><div class="emerg-num">0755-xxx-xxxx</div><button class="btn-ghost" style="width:100%;justify-content:center;margin-top:12px"><i class="fas fa-phone"></i> Contact</button></div>
+        <div class="emerg-card"><div class="icon">💊</div><h4>Emergency Pharmacy</h4><p>24/7 medicine availability</p><div class="emerg-num" style="font-size:14px;color:var(--primary)">1.2 km away</div><button class="btn-primary" style="width:100%;justify-content:center;margin-top:12px" onclick="showToast('Locating pharmacy...','success')"><i class="fas fa-location-dot"></i> Find</button></div>
+        <div class="emerg-card"><div class="icon">☎️</div><h4>Poison Control</h4><p>Chemical/drug emergencies</p><div class="emerg-num">1800-11-6117</div><button class="btn-ghost" style="width:100%;justify-content:center;margin-top:12px"><i class="fas fa-phone"></i> Call</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================== -->
+<!-- PAGE: LOGIN -->
+<!-- ================================================== -->
+<div class="page" id="page-login">
+  <div class="page-content">
+    <div class="auth-page">
+      <div class="auth-bg"></div>
+      <div class="auth-card">
+        <div class="auth-logo">
+          <div class="logo-mark"><i class="fas fa-heart-pulse"></i></div>
+          <h2 class="auth-title">Welcome Back</h2>
+          <p class="auth-sub">Sign in to your Y & S Care account</p>
+        </div>
+        <div class="form-group"><label>Email / Phone</label><input type="text" placeholder="email@example.com or +91 98765 43210"></div>
+        <div class="form-group"><label>Password</label><div class="input-wrap"><input type="password" placeholder="••••••••" id="login-pwd"><span class="pwd-toggle" onclick="togglePwd('login-pwd')"><i class="fas fa-eye"></i></span></div></div>
+        <div style="text-align:right;margin:-8px 0 16px"><a href="#" onclick="goPage('forgot');return false;" style="font-size:13px;color:var(--primary)">Forgot password?</a></div>
+        <button class="submit-btn" onclick="doLogin()"><i class="fas fa-arrow-right-to-bracket"></i> Sign In</button>
+        <div class="auth-divider">or continue with OTP</div>
+        <button class="btn-ghost" style="width:100%;justify-content:center;padding:12px" onclick="showToast('OTP sent to your number!','success')"><i class="fas fa-mobile-screen-button"></i> Login with OTP</button>
+        <div class="auth-footer">New to Y & S Care? <a href="#" onclick="goPage('signup');return false;">Create Account</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================== -->
+<!-- PAGE: SIGNUP -->
+<!-- ================================================== -->
+<div class="page" id="page-signup">
+  <div class="page-content">
+    <div class="auth-page">
+      <div class="auth-bg"></div>
+      <div class="auth-card">
+        <div class="auth-logo">
+          <div class="logo-mark"><i class="fas fa-heart-pulse"></i></div>
+          <h2 class="auth-title">Create Account</h2>
+          <p class="auth-sub">Join 85,000+ patients on Y & S Care</p>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>First Name</label><input type="text" placeholder="Rahul"></div>
+          <div class="form-group"><label>Last Name</label><input type="text" placeholder="Verma"></div>
+        </div>
+        <div class="form-group"><label>Email Address</label><input type="email" placeholder="rahul@example.com"></div>
+        <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="+91 98765 43210"></div>
+        <div class="form-group"><label>Password</label><div class="input-wrap"><input type="password" placeholder="Min. 8 characters" id="signup-pwd"><span class="pwd-toggle" onclick="togglePwd('signup-pwd')"><i class="fas fa-eye"></i></span></div></div>
+        <div class="form-group"><label>Confirm Password</label><input type="password" placeholder="••••••••"></div>
+        <button class="submit-btn" onclick="doSignup()"><i class="fas fa-user-plus"></i> Create Account</button>
+        <div class="auth-footer">Already have an account? <a href="#" onclick="goPage('login');return false;">Sign in</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================== -->
+<!-- PAGE: FORGOT PASSWORD -->
+<!-- ================================================== -->
+<div class="page" id="page-forgot">
+  <div class="page-content">
+    <div class="auth-page">
+      <div class="auth-bg"></div>
+      <div class="auth-card">
+        <div class="auth-logo">
+          <div class="logo-mark" style="background:linear-gradient(135deg,#D97706,#F59E0B)"><i class="fas fa-key"></i></div>
+          <h2 class="auth-title">Reset Password</h2>
+          <p class="auth-sub">We'll send a reset link to your email</p>
+        </div>
+        <div class="form-group"><label>Email / Phone</label><input type="text" placeholder="Enter registered email or phone"></div>
+        <button class="submit-btn" onclick="showToast('OTP sent to your registered email/phone!','success');setTimeout(()=>goPage('login'),2000)"><i class="fas fa-paper-plane"></i> Send Reset Link</button>
+        <div class="auth-footer"><a href="#" onclick="goPage('login');return false;"><i class="fas fa-arrow-left"></i> Back to Login</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================== -->
+<!-- PAGE: PROFILE -->
+<!-- ================================================== -->
+<div class="page" id="page-profile">
+  <div class="page-content">
+    <div class="page-header"><div class="container" style="position:relative;z-index:1"><div class="page-header-title">My Profile</div><div class="page-header-sub">Manage your account and health information</div></div></div>
+    <div class="profile-layout">
+      <div>
+        <div class="profile-sidebar-card">
+          <div class="profile-av">R</div>
+          <div class="profile-name">Rahul Verma</div>
+          <div class="profile-email">rahul@example.com</div>
+          <div style="margin-top:10px;font-family:var(--font-mono);font-size:11px;color:var(--text3)">Patient ID: YSC-00284</div>
+        </div>
+        <div class="profile-nav-card">
+          <div class="p-nav-item active" onclick="switchProfileTab('personal',this)"><i class="fas fa-user"></i> Personal Info</div>
+          <div class="p-nav-item" onclick="switchProfileTab('medical',this)"><i class="fas fa-notes-medical"></i> Medical Profile</div>
+          <div class="p-nav-item" onclick="goPage('appointments');setBnav('appointments')"><i class="fas fa-calendar-check"></i> My Appointments</div>
+          <div class="p-nav-item" onclick="switchProfileTab('security',this)"><i class="fas fa-shield"></i> Security</div>
+          <div class="p-nav-item" onclick="switchProfileTab('notif',this)"><i class="fas fa-bell"></i> Notifications</div>
+          <div class="p-nav-item" style="color:var(--accent)" onclick="doLogout()"><i class="fas fa-right-from-bracket"></i> Logout</div>
+        </div>
+      </div>
+      <div>
+        <div class="profile-content" id="pc-personal">
+          <div class="pc-title">Personal Information</div>
+          <div class="form-row">
+            <div class="form-group"><label>First Name</label><input type="text" value="Rahul"></div>
+            <div class="form-group"><label>Last Name</label><input type="text" value="Verma"></div>
+          </div>
+          <div class="form-group"><label>Email Address</label><input type="email" value="rahul@example.com"></div>
+          <div class="form-group"><label>Phone Number</label><input type="tel" value="+91 98765 43210"></div>
+          <div class="form-row">
+            <div class="form-group"><label>Date of Birth</label><input type="date" value="1992-04-15"></div>
+            <div class="form-group"><label>Gender</label><select><option>Male</option><option>Female</option><option>Other</option></select></div>
+          </div>
+          <div class="form-group"><label>Address</label><textarea rows="2">12, Shyam Nagar, Jaipur, Rajasthan</textarea></div>
+          <button class="btn-primary" onclick="showToast('Profile updated successfully!','success')"><i class="fas fa-check"></i> Save Changes</button>
+        </div>
+        <div class="profile-content hidden" id="pc-medical">
+          <div class="pc-title">Medical Profile</div>
+          <div class="med-info-grid" style="margin-bottom:20px">
+            <div class="med-info-item"><div class="lbl">Blood Group</div><div class="val">B+</div></div>
+            <div class="med-info-item"><div class="lbl">Age</div><div class="val">32 years</div></div>
+            <div class="med-info-item"><div class="lbl">Height</div><div class="val">5'10"</div></div>
+            <div class="med-info-item"><div class="lbl">Weight</div><div class="val">72 kg</div></div>
+          </div>
+          <div class="form-group"><label>Known Allergies</label><textarea rows="2" placeholder="e.g. Penicillin, Peanuts...">Penicillin</textarea></div>
+          <div class="form-group"><label>Current Medications</label><textarea rows="2" placeholder="List your current medications...">Metformin 500mg (twice daily)</textarea></div>
+          <div class="form-group"><label>Medical History</label><textarea rows="3" placeholder="Past surgeries, chronic conditions...">Type 2 Diabetes (diagnosed 2020), No major surgeries</textarea></div>
+          <div class="form-group"><label>Emergency Contact Name</label><input type="text" value="Sunita Verma (Wife)"></div>
+          <div class="form-group"><label>Emergency Contact Phone</label><input type="tel" value="+91 99999 12345"></div>
+          <button class="btn-primary" onclick="showToast('Medical profile saved!','success')"><i class="fas fa-check"></i> Save Medical Info</button>
+        </div>
+        <div class="profile-content hidden" id="pc-security">
+          <div class="pc-title">Security Settings</div>
+          <div class="form-group"><label>Current Password</label><input type="password" placeholder="••••••••"></div>
+          <div class="form-group"><label>New Password</label><input type="password" placeholder="••••••••"></div>
+          <div class="form-group"><label>Confirm New Password</label><input type="password" placeholder="••••••••"></div>
+          <button class="btn-primary" onclick="showToast('Password updated!','success')"><i class="fas fa-shield"></i> Update Password</button>
+          <div style="margin-top:20px;padding-top:20px;border-top:1px solid var(--border)">
+            <div class="settings-item"><div class="settings-item-info"><h4>Two-Factor Authentication</h4><p>OTP verification on login</p></div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+            <div class="settings-item"><div class="settings-item-info"><h4>Biometric Login</h4><p>Fingerprint / Face ID</p></div><div class="toggle" onclick="this.classList.toggle('on')"></div></div>
+          </div>
+        </div>
+        <div class="profile-content hidden" id="pc-notif">
+          <div class="pc-title">Notification Preferences</div>
+          <div class="settings-item"><div class="settings-item-info"><h4>Appointment Reminders</h4><p>SMS + Email reminder 1 hr before</p></div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+          <div class="settings-item"><div class="settings-item-info"><h4>Prescription Ready</h4><p>Notify when prescription is uploaded</p></div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+          <div class="settings-item"><div class="settings-item-info"><h4>Lab Reports</h4><p>Alert when lab reports are available</p></div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+          <div class="settings-item"><div class="settings-item-info"><h4>Health Tips</h4><p>Weekly health tips from doctors</p></div><div class="toggle" onclick="this.classList.toggle('on')"></div></div>
+          <div class="settings-item"><div class="settings-item-info"><h4>Promotional Offers</h4><p>Discount codes and special offers</p></div><div class="toggle" onclick="this.classList.toggle('on')"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================== -->
+<!-- PAGE: CONTACT -->
+<!-- ================================================== -->
+<div class="page" id="page-contact">
+  <div class="page-content">
+    <div class="page-header"><div class="container" style="position:relative;z-index:1"><div class="page-header-title">Contact & Support</div><div class="page-header-sub">We're here to help — avg response time under 2 hours</div></div></div>
+    <div class="contact-layout">
+      <div>
+        <div class="appt-section">
+          <div class="appt-section-title"><div class="step-badge" style="background:var(--primary-dark)"><i class="fas fa-ticket" style="font-size:11px"></i></div> Submit a Support Ticket</div>
+          <div class="form-group"><label>Subject</label><input type="text" placeholder="Brief description of your issue"></div>
+          <div class="form-group"><label>Category</label><select><option>Appointment Issue</option><option>Payment / Refund</option><option>Technical Problem</option><option>Doctor / Consultation Issue</option><option>Report / Prescription</option><option>Other</option></select></div>
+          <div class="form-group"><label>Appointment ID (if applicable)</label><input type="text" placeholder="APT-XXXXX"></div>
+          <div class="form-group"><label>Message</label><textarea rows="5" placeholder="Describe your issue in detail..."></textarea></div>
+          <button class="btn-primary" onclick="showToast('Ticket submitted! We\'ll respond within 2 hours.','success')"><i class="fas fa-paper-plane"></i> Submit Ticket</button>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-family:var(--font-display);font-size:20px;font-weight:800;margin-bottom:8px">Get in Touch</h3>
+        <p style="font-size:14px;color:var(--text2);margin-bottom:24px;line-height:1.7">Our medical support team is available round the clock to assist you with any queries.</p>
+        <div class="contact-info-item"><div class="contact-icon"><i class="fas fa-phone"></i></div><div class="contact-info-text"><h4>Helpline</h4><p>1800-xxx-xxxx (Toll Free)</p></div></div>
+        <div class="contact-info-item"><div class="contact-icon"><i class="fas fa-envelope"></i></div><div class="contact-info-text"><h4>Email</h4><p>support@yscare.in</p></div></div>
+        <div class="contact-info-item"><div class="contact-icon"><i class="fab fa-whatsapp"></i></div><div class="contact-info-text"><h4>WhatsApp</h4><p>+91 98765 43210</p></div></div>
+        <div class="contact-info-item"><div class="contact-icon"><i class="fas fa-truck-medical" style="color:var(--accent)"></i></div><div class="contact-info-text"><h4>Emergency</h4><p>108 (24/7 Medical Emergency)</p></div></div>
+        <div class="contact-info-item"><div class="contact-icon"><i class="fas fa-clock"></i></div><div class="contact-info-text"><h4>Working Hours</h4><p>Support: 24/7 | Admin: 9AM–8PM IST</p></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================== -->
+<!-- PAGE: ADMIN DASHBOARD -->
+<!-- ================================================== -->
+<div class="page" id="page-admin">
+  <div class="page-content">
+    <div class="admin-layout">
+      <div class="admin-sidebar">
+        <div style="padding:16px 18px;border-bottom:1px solid var(--border);margin-bottom:6px">
+          <div style="font-family:var(--font-display);font-size:14px;font-weight:800;color:var(--primary)">Admin Panel</div>
+          <div style="font-size:11px;color:var(--text3);margin-top:2px">Super Admin Access</div>
+        </div>
+        <div class="adm-nav-sec">Overview</div>
+        <div class="adm-nav-item active" onclick="switchAdminTab('dashboard',this)"><i class="fas fa-chart-line"></i> Dashboard</div>
+        <div class="adm-nav-item" onclick="switchAdminTab('analytics',this)"><i class="fas fa-chart-bar"></i> Analytics</div>
+        <div class="adm-nav-sec">Medical</div>
+        <div class="adm-nav-item" onclick="switchAdminTab('doctors',this)"><i class="fas fa-user-doctor"></i> Doctors</div>
+        <div class="adm-nav-item" onclick="switchAdminTab('hospitals-admin',this)"><i class="fas fa-hospital"></i> Hospitals</div>
+        <div class="adm-nav-item" onclick="switchAdminTab('appointments-admin',this)"><i class="fas fa-calendar-check"></i> Appointments</div>
+        <div class="adm-nav-sec">Patients</div>
+        <div class="adm-nav-item" onclick="switchAdminTab('patients',this)"><i class="fas fa-users"></i> Patients</div>
+        <div class="adm-nav-item" onclick="switchAdminTab('records',this)"><i class="fas fa-file-medical"></i> Medical Records</div>
+        <div class="adm-nav-sec">Finance</div>
+        <div class="adm-nav-item" onclick="switchAdminTab('payments',this)"><i class="fas fa-credit-card"></i> Payments</div>
+        <div class="adm-nav-item" onclick="switchAdminTab('coupons',this)"><i class="fas fa-ticket"></i> Coupons</div>
+        <div class="adm-nav-sec">Support</div>
+        <div class="adm-nav-item" onclick="switchAdminTab('tickets',this)"><i class="fas fa-headset"></i> Support Tickets</div>
+        <div class="adm-nav-item" onclick="switchAdminTab('faq-admin',this)"><i class="fas fa-circle-question"></i> FAQ Manager</div>
+        <div class="adm-nav-sec">Config</div>
+        <div class="adm-nav-item" onclick="switchAdminTab('settings-admin',this)"><i class="fas fa-gear"></i> Settings</div>
+        <div class="adm-nav-item" onclick="switchAdminTab('payment-gw',this)"><i class="fas fa-credit-card"></i> Payment Gateway</div>
+        <div class="adm-nav-item" onclick="switchAdminTab('notif-settings',this)"><i class="fas fa-bell"></i> Notifications</div>
+        <div class="adm-nav-item" onclick="goPage('home')" style="border-top:1px solid var(--border);margin-top:16px;padding-top:16px"><i class="fas fa-arrow-left"></i> Exit Admin</div>
+      </div>
+
+      <div class="admin-main">
+
+        <!-- DASHBOARD -->
+        <div id="admin-dashboard">
+          <div class="admin-header">
+            <div><div class="admin-title">Dashboard</div><div style="font-size:13px;color:var(--text3)">Wednesday, 7 January 2025</div></div>
+            <button class="btn-primary" onclick="showToast('Daily report exported!','success')"><i class="fas fa-download"></i> Export Report</button>
+          </div>
+          <div class="stat-cards">
+            <div class="stat-card"><div class="stat-icon" style="background:rgba(13,115,119,0.1);color:var(--primary)"><i class="fas fa-calendar-check"></i></div><div class="stat-val">284</div><div class="stat-lbl">Today's Appointments</div><div class="stat-chg up"><i class="fas fa-arrow-up"></i> +22 vs yesterday</div></div>
+            <div class="stat-card"><div class="stat-icon" style="background:rgba(13,115,119,0.1);color:var(--primary)"><i class="fas fa-indian-rupee-sign"></i></div><div class="stat-val">₹3.8L</div><div class="stat-lbl">Monthly Revenue</div><div class="stat-chg up"><i class="fas fa-arrow-up"></i> +14.2% vs last month</div></div>
+            <div class="stat-card"><div class="stat-icon" style="background:rgba(124,58,237,0.1);color:#7C3AED"><i class="fas fa-user-doctor"></i></div><div class="stat-val">1,284</div><div class="stat-lbl">Active Doctors</div><div class="stat-chg up"><i class="fas fa-arrow-up"></i> +18 this month</div></div>
+            <div class="stat-card"><div class="stat-icon" style="background:rgba(249,115,22,0.1);color:#F97316"><i class="fas fa-users"></i></div><div class="stat-val">85.4K</div><div class="stat-lbl">Registered Patients</div><div class="stat-chg up"><i class="fas fa-arrow-up"></i> +840 this month</div></div>
+          </div>
+          <div class="admin-panel" style="margin-bottom:20px">
+            <div class="adm-panel-title"><i class="fas fa-chart-line"></i> Appointment Volume — Last 12 Days</div>
+            <div class="mini-chart">
+              <div class="mini-bar" style="height:55%"></div><div class="mini-bar" style="height:70%"></div><div class="mini-bar" style="height:60%"></div><div class="mini-bar" style="height:80%"></div><div class="mini-bar" style="height:65%"></div><div class="mini-bar" style="height:90%"></div><div class="mini-bar" style="height:75%"></div><div class="mini-bar" style="height:85%"></div><div class="mini-bar" style="height:70%"></div><div class="mini-bar" style="height:95%"></div><div class="mini-bar peak" style="height:100%"></div><div class="mini-bar" style="height:78%"></div>
+            </div>
+            <div class="chart-labels"><span>Dec 26</span><span>Dec 27</span><span>Dec 28</span><span>Dec 29</span><span>Dec 30</span><span>Dec 31</span><span>Jan 1</span><span>Jan 2</span><span>Jan 3</span><span>Jan 4</span><span>Jan 5</span><span>Jan 6</span></div>
+          </div>
+          <div class="admin-table">
+            <div class="table-hdr"><div class="table-hdr-title">Today's Appointments</div><button class="btn-ghost" style="font-size:12px;padding:6px 12px">View All</button></div>
+            <table>
+              <thead><tr><th>Booking ID</th><th>Patient</th><th>Doctor</th><th>Type</th><th>Time</th><th>Status</th><th>Amount</th></tr></thead>
+              <tbody>
+                <tr><td class="td-mono">#APT-4821</td><td class="td-name">Rahul Verma</td><td>Dr. Anil Sharma</td><td><span style="font-size:11px;background:rgba(13,115,119,0.1);color:var(--primary);padding:3px 8px;border-radius:100px;font-weight:600">In-Person</span></td><td>10:00 AM</td><td><span class="status-badge status-upcoming">Confirmed</span></td><td class="td-mono" style="color:var(--primary)">₹1,062</td></tr>
+                <tr><td class="td-mono">#APT-4820</td><td class="td-name">Priya Singh</td><td>Dr. Meera Joshi</td><td><span style="font-size:11px;background:rgba(124,58,237,0.1);color:#7C3AED;padding:3px 8px;border-radius:100px;font-weight:600">Video</span></td><td>11:30 AM</td><td><span class="status-badge status-upcoming">Confirmed</span></td><td class="td-mono" style="color:var(--primary)">₹650</td></tr>
+                <tr><td class="td-mono">#APT-4819</td><td class="td-name">Arjun Patel</td><td>Dr. Ravi Kumar</td><td><span style="font-size:11px;background:rgba(13,115,119,0.1);color:var(--primary);padding:3px 8px;border-radius:100px;font-weight:600">In-Person</span></td><td>2:00 PM</td><td><span class="status-badge status-completed">Completed</span></td><td class="td-mono" style="color:var(--primary)">₹942</td></tr>
+                <tr><td class="td-mono">#APT-4818</td><td class="td-name">Anjali Mehra</td><td>Dr. Sunita Roy</td><td><span style="font-size:11px;background:rgba(249,115,22,0.1);color:#F97316;padding:3px 8px;border-radius:100px;font-weight:600">Chat</span></td><td>3:30 PM</td><td><span class="status-badge status-cancelled">Cancelled</span></td><td class="td-mono" style="color:var(--text3)">₹0</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- DOCTORS ADMIN -->
+        <div id="admin-doctors" class="hidden">
+          <div class="admin-header"><div><div class="admin-title">Doctor Management</div><div style="font-size:13px;color:var(--text3)">1,284 total doctors</div></div><button class="btn-primary" onclick="showModal('Add New Doctor','<div style=\'font-size:14px;color:var(--text2)\'>Doctor onboarding form — Name, Specialization, Qualifications, License Number, Experience, Consultation Fee, Clinic Assignment, Schedule Setup, Document Upload.</div>')"><i class="fas fa-plus"></i> Add Doctor</button></div>
+          <div class="admin-table">
+            <div class="table-hdr">
+              <div style="display:flex;gap:8px;flex:1">
+                <div style="position:relative;flex:1;max-width:280px"><i class="fas fa-search" style="position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:13px"></i><input type="text" placeholder="Search doctors..." style="width:100%;padding:8px 10px 8px 32px;background:var(--bg);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:inherit;font-size:13px"></div>
+                <select class="sort-select"><option>All Specializations</option><option>Cardiology</option><option>Neurology</option></select>
+              </div>
+            </div>
+            <table>
+              <thead><tr><th>Doctor</th><th>Specialization</th><th>Experience</th><th>Fee</th><th>Rating</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="admin-doctors-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- PATIENTS ADMIN -->
+        <div id="admin-patients" class="hidden">
+          <div class="admin-header"><div><div class="admin-title">Patient Management</div><div style="font-size:13px;color:var(--text3)">85,420 registered patients</div></div></div>
+          <div class="admin-table">
+            <div class="table-hdr"><div class="table-hdr-title">All Patients</div></div>
+            <table>
+              <thead><tr><th>Patient</th><th>Email</th><th>Phone</th><th>Appointments</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody>
+                <tr><td class="td-name">Rahul Verma</td><td>rahul@example.com</td><td class="td-mono">+91 98765 43210</td><td>8</td><td><span style="color:#059669;font-size:12px;font-weight:600">● Active</span></td><td style="display:flex;gap:6px"><button class="btn-ghost" style="font-size:11px;padding:5px 10px" onclick="showToast('Viewing records...','success')">Records</button><button style="padding:5px 10px;font-size:11px;background:rgba(239,68,68,0.1);color:#dc2626;border:1px solid rgba(239,68,68,0.2);border-radius:8px;cursor:pointer">Block</button></td></tr>
+                <tr><td class="td-name">Priya Singh</td><td>priya@example.com</td><td class="td-mono">+91 87654 32109</td><td>3</td><td><span style="color:#059669;font-size:12px;font-weight:600">● Active</span></td><td style="display:flex;gap:6px"><button class="btn-ghost" style="font-size:11px;padding:5px 10px">Records</button><button style="padding:5px 10px;font-size:11px;background:rgba(239,68,68,0.1);color:#dc2626;border:1px solid rgba(239,68,68,0.2);border-radius:8px;cursor:pointer">Block</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- APPOINTMENTS ADMIN -->
+        <div id="admin-appointments-admin" class="hidden">
+          <div class="admin-header"><div><div class="admin-title">Appointment Management</div></div><button class="btn-primary" onclick="showToast('Exporting appointments...','success')"><i class="fas fa-file-csv"></i> Export</button></div>
+          <div class="admin-table">
+            <table>
+              <thead><tr><th>Booking ID</th><th>Patient</th><th>Doctor</th><th>Date & Time</th><th>Type</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody>
+                <tr><td class="td-mono">#APT-4821</td><td class="td-name">Rahul Verma</td><td>Dr. Anil Sharma</td><td>7 Jan • 10:00 AM</td><td>In-Person</td><td><span class="status-badge status-upcoming">Confirmed</span></td><td><button style="padding:5px 10px;font-size:11px;background:rgba(239,68,68,0.1);color:#dc2626;border:1px solid rgba(239,68,68,0.2);border-radius:8px;cursor:pointer" onclick="showToast('Appointment cancelled','success')">Cancel</button></td></tr>
+                <tr><td class="td-mono">#APT-4820</td><td class="td-name">Priya Singh</td><td>Dr. Meera Joshi</td><td>7 Jan • 11:30 AM</td><td>Video</td><td><span class="status-badge status-upcoming">Confirmed</span></td><td><button style="padding:5px 10px;font-size:11px;background:rgba(239,68,68,0.1);color:#dc2626;border:1px solid rgba(239,68,68,0.2);border-radius:8px;cursor:pointer" onclick="showToast('Appointment cancelled','success')">Cancel</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- COUPONS ADMIN -->
+        <div id="admin-coupons" class="hidden">
+          <div class="admin-header"><div><div class="admin-title">Coupons & Offers</div></div><button class="btn-primary" onclick="showModal('Create Coupon','<div class=\'form-group\'><label>Coupon Code</label><input type=\'text\' placeholder=\'HEALTH20\'></div><div class=\'form-row\'><div class=\'form-group\'><label>Discount Type</label><select><option>Percentage</option><option>Flat Amount</option></select></div><div class=\'form-group\'><label>Value</label><input type=\'number\' placeholder=\'20\'></div></div><button class=\'submit-btn\' onclick=\'showToast(\"Coupon created!\",\"success\");closeModal()\'><i class=\'fas fa-ticket\'></i> Create</button>')"><i class="fas fa-plus"></i> Create Coupon</button></div>
+          <div class="admin-table">
+            <table>
+              <thead><tr><th>Code</th><th>Type</th><th>Value</th><th>Used</th><th>Expiry</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody>
+                <tr><td class="td-mono" style="color:var(--primary);font-weight:700">HEALTH20</td><td>Percentage</td><td>20%</td><td>184/500</td><td>31 Jan 2025</td><td><span class="status-badge status-upcoming">Active</span></td><td><button style="padding:5px 10px;font-size:11px;background:rgba(239,68,68,0.1);color:#dc2626;border:1px solid rgba(239,68,68,0.2);border-radius:8px;cursor:pointer">Delete</button></td></tr>
+                <tr><td class="td-mono" style="color:var(--primary);font-weight:700">FIRST100</td><td>Flat</td><td>₹100</td><td>43/100</td><td>15 Jan 2025</td><td><span class="status-badge status-upcoming">Active</span></td><td><button style="padding:5px 10px;font-size:11px;background:rgba(239,68,68,0.1);color:#dc2626;border:1px solid rgba(239,68,68,0.2);border-radius:8px;cursor:pointer">Delete</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ANALYTICS -->
+        <div id="admin-analytics" class="hidden">
+          <div class="admin-header"><div class="admin-title">Reports & Analytics</div></div>
+          <div class="stat-cards">
+            <div class="stat-card"><div class="stat-icon" style="background:rgba(13,115,119,0.1);color:var(--primary)"><i class="fas fa-calendar-day"></i></div><div class="stat-val">₹48.2K</div><div class="stat-lbl">Today's Revenue</div></div>
+            <div class="stat-card"><div class="stat-icon" style="background:rgba(124,58,237,0.1);color:#7C3AED"><i class="fas fa-calendar-week"></i></div><div class="stat-val">₹2.8L</div><div class="stat-lbl">This Week</div></div>
+            <div class="stat-card"><div class="stat-icon" style="background:rgba(249,115,22,0.1);color:#F97316"><i class="fas fa-calendar"></i></div><div class="stat-val">₹11.4L</div><div class="stat-lbl">This Month</div></div>
+            <div class="stat-card"><div class="stat-icon" style="background:rgba(239,68,68,0.1);color:#dc2626"><i class="fas fa-percent"></i></div><div class="stat-val">₹2.05L</div><div class="stat-lbl">GST Collected</div></div>
+          </div>
+          <div class="admin-table">
+            <div class="table-hdr"><div class="table-hdr-title">Top Rated Doctors</div></div>
+            <table>
+              <thead><tr><th>Doctor</th><th>Specialization</th><th>Appointments</th><th>Revenue</th><th>Rating</th></tr></thead>
+              <tbody>
+                <tr><td class="td-name">Dr. Anil Sharma</td><td>Cardiology</td><td>284</td><td class="td-mono" style="color:var(--primary)">₹2,84,000</td><td>⭐ 4.9</td></tr>
+                <tr><td class="td-name">Dr. Meera Joshi</td><td>Neurology</td><td>196</td><td class="td-mono" style="color:var(--primary)">₹1,17,600</td><td>⭐ 4.8</td></tr>
+                <tr><td class="td-name">Dr. Ravi Kumar</td><td>Pediatrics</td><td>340</td><td class="td-mono" style="color:var(--primary)">₹1,36,000</td><td>⭐ 4.7</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- SETTINGS ADMIN -->
+        <div id="admin-settings-admin" class="hidden">
+          <div class="admin-header"><div class="admin-title">Website Settings</div></div>
+          <div class="admin-panel">
+            <div class="adm-panel-title"><i class="fas fa-palette"></i> Branding</div>
+            <div class="form-group"><label>Website Name</label><input type="text" value="Y & S Care"></div>
+            <div class="form-group"><label>Tagline</label><input type="text" value="Your Health, Our Priority"></div>
+            <div class="form-group"><label>Footer Text</label><input type="text" value="© 2025 Y & S Care. All rights reserved."></div>
+            <button class="btn-primary" onclick="showToast('Settings saved!','success')"><i class="fas fa-save"></i> Save</button>
+          </div>
+          <div class="admin-panel">
+            <div class="adm-panel-title"><i class="fas fa-percent"></i> Tax Settings</div>
+            <div class="form-row">
+              <div class="form-group"><label>GST Rate (%)</label><input type="number" value="18"></div>
+              <div class="form-group"><label>Currency</label><select><option>INR (₹)</option><option>USD ($)</option></select></div>
+            </div>
+            <div class="form-group"><label>GST Number</label><input type="text" value="27AABCY9603R1ZX"></div>
+            <button class="btn-primary" onclick="showToast('Tax settings saved!','success')"><i class="fas fa-save"></i> Save</button>
+          </div>
+        </div>
+
+        <!-- PAYMENT GW -->
+        <div id="admin-payment-gw" class="hidden">
+          <div class="admin-header"><div class="admin-title">Payment Gateway</div></div>
+          <div class="admin-panel">
+            <div class="adm-panel-title"><i class="fas fa-indian-rupee-sign" style="color:#4F46E5"></i> Razorpay</div>
+            <div class="settings-item"><div class="settings-item-info"><h4>Razorpay Active</h4><p>Primary payment gateway</p></div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+            <div class="form-group" style="margin-top:12px"><label>API Key ID</label><input type="text" placeholder="rzp_live_XXXXXXXXX"></div>
+            <div class="form-group"><label>API Secret</label><input type="password" placeholder="••••••••••••••••"></div>
+            <button class="btn-primary" onclick="showToast('Razorpay config saved!','success')"><i class="fas fa-save"></i> Save</button>
+          </div>
+          <div class="admin-panel">
+            <div class="adm-panel-title"><i class="fas fa-video" style="color:var(--primary)"></i> Video Consultation API</div>
+            <div class="form-group"><label>Provider</label><select><option>Jitsi Meet (Free)</option><option>Daily.co</option><option>Agora</option><option>Twilio</option></select></div>
+            <div class="form-group"><label>API Key</label><input type="password" placeholder="••••••••••••••••"></div>
+            <button class="btn-primary" onclick="showToast('Video API config saved!','success')"><i class="fas fa-save"></i> Save</button>
+          </div>
+        </div>
+
+        <!-- SUPPORT TICKETS -->
+        <div id="admin-tickets" class="hidden">
+          <div class="admin-header"><div class="admin-title">Support Tickets</div></div>
+          <div class="admin-table">
+            <table>
+              <thead><tr><th>Ticket ID</th><th>Patient</th><th>Subject</th><th>Category</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody>
+                <tr><td class="td-mono">#TKT-0421</td><td class="td-name">Rahul Verma</td><td>Appointment not confirmed</td><td>Appointment Issue</td><td><span class="status-badge status-upcoming">Open</span></td><td><button class="btn-primary" style="font-size:11px;padding:6px 12px" onclick="showToast('Opening ticket...','success')">Respond</button></td></tr>
+                <tr><td class="td-mono">#TKT-0420</td><td class="td-name">Priya Singh</td><td>Refund for cancelled apt</td><td>Payment/Refund</td><td><span class="status-badge status-upcoming">Open</span></td><td><button class="btn-primary" style="font-size:11px;padding:6px 12px">Respond</button></td></tr>
+                <tr><td class="td-mono">#TKT-0419</td><td class="td-name">Arjun Patel</td><td>Prescription not received</td><td>Report/Prescription</td><td><span class="status-badge status-completed">Resolved</span></td><td><button class="btn-ghost" style="font-size:11px;padding:6px 12px">View</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- HOSPITALS ADMIN -->
+        <div id="admin-hospitals-admin" class="hidden">
+          <div class="admin-header"><div class="admin-title">Hospital & Clinic Management</div><button class="btn-primary" onclick="showToast('Add hospital form opened','success')"><i class="fas fa-plus"></i> Add Hospital</button></div>
+          <div class="admin-table">
+            <table>
+              <thead><tr><th>Hospital/Clinic</th><th>Type</th><th>City</th><th>Doctors</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody>
+                <tr><td class="td-name">SMS Medical College</td><td>Government</td><td>Jaipur</td><td>84</td><td><span class="status-badge status-upcoming">Active</span></td><td><button class="btn-ghost" style="font-size:11px;padding:5px 10px">Edit</button></td></tr>
+                <tr><td class="td-name">Fortis Hospital</td><td>Private</td><td>Jaipur</td><td>42</td><td><span class="status-badge status-upcoming">Active</span></td><td><button class="btn-ghost" style="font-size:11px;padding:5px 10px">Edit</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- NOTIF SETTINGS -->
+        <div id="admin-notif-settings" class="hidden">
+          <div class="admin-header"><div class="admin-title">Notification Settings</div></div>
+          <div class="admin-panel">
+            <div class="adm-panel-title"><i class="fas fa-envelope"></i> Email Notifications</div>
+            <div class="settings-item"><div class="settings-item-info"><h4>Appointment Confirmations</h4><p>Send email on successful booking</p></div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+            <div class="settings-item"><div class="settings-item-info"><h4>Appointment Reminders</h4><p>1 hour before appointment</p></div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+            <div class="settings-item"><div class="settings-item-info"><h4>Prescription Ready</h4><p>Notify patient when prescription uploaded</p></div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+          </div>
+          <div class="admin-panel">
+            <div class="adm-panel-title"><i class="fas fa-mobile-screen"></i> SMS Notifications (API)</div>
+            <div class="form-group"><label>SMS Provider</label><select><option>Textlocal</option><option>Twilio</option><option>MSG91</option></select></div>
+            <div class="form-group"><label>API Key</label><input type="password" placeholder="••••••••••••••••"></div>
+            <div class="form-group"><label>Sender ID</label><input type="text" placeholder="YSCARE"></div>
+            <button class="btn-primary" onclick="showToast('SMS settings saved!','success')"><i class="fas fa-save"></i> Save</button>
+          </div>
+        </div>
+
+        <!-- RECORDS -->
+        <div id="admin-records" class="hidden">
+          <div class="admin-header"><div class="admin-title">Medical Records</div></div>
+          <div class="admin-table">
+            <table>
+              <thead><tr><th>Patient</th><th>Record Type</th><th>Doctor</th><th>Date</th><th>Access</th></tr></thead>
+              <tbody>
+                <tr><td class="td-name">Rahul Verma</td><td>Prescription</td><td>Dr. Anil Sharma</td><td>5 Jan 2025</td><td><button class="btn-download">View</button></td></tr>
+                <tr><td class="td-name">Priya Singh</td><td>Lab Report</td><td>Dr. Meera Joshi</td><td>3 Jan 2025</td><td><button class="btn-download">View</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- PAYMENTS -->
+        <div id="admin-payments" class="hidden">
+          <div class="admin-header"><div class="admin-title">Payment Management</div></div>
+          <div class="admin-table">
+            <table>
+              <thead><tr><th>Transaction ID</th><th>Patient</th><th>Amount</th><th>Gateway</th><th>Date</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody>
+                <tr><td class="td-mono">TXN-8420421</td><td class="td-name">Rahul Verma</td><td class="td-mono" style="color:var(--primary)">₹1,062</td><td>Razorpay</td><td>7 Jan 2025</td><td><span class="status-badge status-completed">Success</span></td><td><button style="padding:5px 10px;font-size:11px;background:rgba(239,68,68,0.1);color:#dc2626;border:1px solid rgba(239,68,68,0.2);border-radius:8px;cursor:pointer">Refund</button></td></tr>
+                <tr><td class="td-mono">TXN-8420420</td><td class="td-name">Priya Singh</td><td class="td-mono" style="color:var(--primary)">₹650</td><td>Stripe</td><td>7 Jan 2025</td><td><span class="status-badge status-completed">Success</span></td><td><button style="padding:5px 10px;font-size:11px;background:rgba(239,68,68,0.1);color:#dc2626;border:1px solid rgba(239,68,68,0.2);border-radius:8px;cursor:pointer">Refund</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- FAQ ADMIN -->
+        <div id="admin-faq-admin" class="hidden">
+          <div class="admin-header"><div class="admin-title">FAQ Manager</div><button class="btn-primary" onclick="showToast('FAQ added!','success')"><i class="fas fa-plus"></i> Add FAQ</button></div>
+          <div class="admin-panel">
+            <div style="margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--border)"><div style="font-weight:700;font-size:14px;margin-bottom:4px">How do I book an appointment?</div><div style="font-size:13px;color:var(--text3);margin-bottom:10px">Search for a doctor, select slot, and complete payment...</div><div style="display:flex;gap:8px"><button class="btn-ghost" style="font-size:12px;padding:6px 12px">Edit</button><button style="padding:6px 12px;font-size:12px;background:rgba(239,68,68,0.1);color:#dc2626;border:1px solid rgba(239,68,68,0.2);border-radius:8px;cursor:pointer">Delete</button></div></div>
+            <div><div style="font-weight:700;font-size:14px;margin-bottom:4px">Are all doctors verified?</div><div style="font-size:13px;color:var(--text3);margin-bottom:10px">Yes, all doctors are MCI registered and verified...</div><div style="display:flex;gap:8px"><button class="btn-ghost" style="font-size:12px;padding:6px 12px">Edit</button><button style="padding:6px 12px;font-size:12px;background:rgba(239,68,68,0.1);color:#dc2626;border:1px solid rgba(239,68,68,0.2);border-radius:8px;cursor:pointer">Delete</button></div></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================== -->
+<!-- JAVASCRIPT -->
+<!-- ================================================== -->
+<script>
+// ===== DATA =====
+const DOCTORS = [
+  { id:1, emoji:'👨‍⚕️', name:'Dr. Anil Sharma', spec:'Cardiologist', qual:'MBBS, MD (Cardiology) — AIIMS Delhi', exp:'14 yrs', fee:800, rating:4.9, reviews:284, patients:'2.4K', avail:'available', loc:'SMS Medical College, Jaipur', about:'Dr. Anil Sharma is a senior cardiologist with over 14 years of experience in interventional cardiology. He has performed over 3,000 cardiac procedures and specializes in heart failure management and preventive cardiology.', expertise:['Heart Failure','Coronary Artery Disease','Echocardiography','Cardiac Stress Test','Hypertension'] },
+  { id:2, emoji:'👩‍⚕️', name:'Dr. Meera Joshi', spec:'Neurologist', qual:'MBBS, DM (Neurology) — KEM Mumbai', exp:'11 yrs', fee:900, rating:4.8, reviews:196, patients:'1.8K', avail:'available', loc:'Fortis Hospital, Jaipur', about:'Dr. Meera Joshi is a renowned neurologist specializing in epilepsy, stroke, and movement disorders. Her patient-centered approach and diagnostic precision have earned her numerous recognitions.', expertise:['Epilepsy','Stroke Management','Migraine','Parkinson\'s Disease','Multiple Sclerosis'] },
+  { id:3, emoji:'👨‍⚕️', name:'Dr. Ravi Kumar', spec:'Pediatrician', qual:'MBBS, DCH — Bangalore Medical College', exp:'9 yrs', fee:600, rating:4.7, reviews:340, patients:'3.2K', avail:'available', loc:'Apollo Clinic, Jaipur', about:'Dr. Ravi Kumar is a dedicated pediatrician committed to child health and wellness. He specializes in neonatal care and adolescent medicine.', expertise:['Neonatal Care','Vaccinations','Growth Disorders','Infectious Diseases','Adolescent Health'] },
+  { id:4, emoji:'👩‍⚕️', name:'Dr. Sunita Roy', spec:'Gynecologist', qual:'MBBS, MS (OBG) — PGIMER', exp:'16 yrs', fee:1000, rating:4.9, reviews:420, patients:'5.1K', avail:'busy', loc:'Manipal Hospital, Jaipur', about:'Dr. Sunita Roy is an expert in women\'s health, maternal-fetal medicine, and minimally invasive gynecological surgery.', expertise:['Pregnancy Care','PCOS','Endometriosis','Infertility','Laparoscopy'] },
+  { id:5, emoji:'👨‍⚕️', name:'Dr. Praveen Das', spec:'Orthopedist', qual:'MBBS, MS (Ortho) — AIIMS', exp:'12 yrs', fee:850, rating:4.8, reviews:214, patients:'2.8K', avail:'available', loc:'Sawai Man Singh Hospital', about:'Dr. Praveen Das is a sports medicine and joint replacement specialist with expertise in arthroscopic surgery.', expertise:['Joint Replacement','Sports Injuries','Spine Surgery','Arthroscopy','Fracture Management'] },
+  { id:6, emoji:'👩‍⚕️', name:'Dr. Kavita Patel', spec:'Dermatologist', qual:'MBBS, MD (Dermatology) — NIMHANS', exp:'8 yrs', fee:700, rating:4.6, reviews:168, patients:'1.4K', avail:'available', loc:'Skin & Care Clinic, Jaipur', about:'Dr. Kavita Patel specializes in cosmetic dermatology and skin conditions, offering both medical and aesthetic treatments.', expertise:['Acne Treatment','Skin Allergy','Psoriasis','Laser Therapy','Hair Loss'] },
+  { id:7, emoji:'👨‍⚕️', name:'Dr. Sanjay Gupta', spec:'Ophthalmologist', qual:'MBBS, MS (Ophthalmology)', exp:'18 yrs', fee:950, rating:4.9, reviews:362, patients:'4.2K', avail:'busy', loc:'Eye Care Center, Jaipur', about:'Dr. Sanjay Gupta is a veteran eye surgeon with specialization in cataract surgery, LASIK, and retinal diseases.', expertise:['LASIK Surgery','Cataract','Glaucoma','Retinal Disorders','Corneal Transplant'] },
+  { id:8, emoji:'👩‍⚕️', name:'Dr. Ananya Singh', spec:'Psychiatrist', qual:'MBBS, MD (Psychiatry) — NIMHANS', exp:'7 yrs', fee:1200, rating:4.8, reviews:124, patients:'0.9K', avail:'available', loc:'Mental Wellness Clinic, Jaipur', about:'Dr. Ananya Singh is a compassionate psychiatrist specializing in anxiety disorders, depression, and cognitive behavioral therapy.', expertise:['Anxiety & Depression','CBT','OCD','ADHD','Stress Management'] },
+];
+
+const HOSPITALS = [
+  { emoji:'🏥', name:'SMS Medical College & Hospital', type:'Government', addr:'Sawai Ram Singh Road, Jaipur, Rajasthan 302004', docs:84, depts:24, rating:4.6 },
+  { emoji:'🏨', name:'Fortis Hospital Jaipur', type:'Private', addr:'Jawaharlal Nehru Marg, Malviya Nagar, Jaipur', docs:42, depts:18, rating:4.8 },
+  { emoji:'🏥', name:'Apollo Clinic', type:'Chain', addr:'Tonk Road, Sanganer, Jaipur, Rajasthan', docs:28, depts:12, rating:4.7 },
+  { emoji:'🏨', name:'Manipal Hospital', type:'Private', addr:'Bais Godam, Jaipur, Rajasthan 302006', docs:56, depts:20, rating:4.5 },
+  { emoji:'🏥', name:'Santokba Durlabhji Memorial Hospital', type:'Private', addr:'Bhawani Singh Marg, Jaipur', docs:38, depts:16, rating:4.6 },
+  { emoji:'🏪', name:'Eternal Heart Care Centre', type:'Specialty', addr:'Jawahar Lal Nehru Marg, Jaipur', docs:22, depts:8, rating:4.9 },
+];
+
+const APPOINTMENTS = {
+  upcoming: [
+    { id:'#APT-4821', date:'Tue, 7 Jan 2025', time:'10:00 AM', emoji:'👨‍⚕️', docName:'Dr. Anil Sharma', spec:'Cardiologist', type:'In-Person', status:'upcoming' },
+    { id:'#APT-4820', date:'Thu, 9 Jan 2025', time:'3:30 PM', emoji:'👩‍⚕️', docName:'Dr. Meera Joshi', spec:'Neurologist', type:'Video Consultation', status:'upcoming' },
+  ],
+  history: [
+    { id:'#APT-4798', date:'28 Dec 2024', time:'11:00 AM', emoji:'👨‍⚕️', docName:'Dr. Ravi Kumar', spec:'Pediatrician', type:'In-Person', status:'completed' },
+    { id:'#APT-4752', date:'14 Dec 2024', time:'2:00 PM', emoji:'👩‍⚕️', docName:'Dr. Kavita Patel', spec:'Dermatologist', type:'Video Consultation', status:'completed' },
+    { id:'#APT-4701', date:'3 Dec 2024', time:'9:30 AM', emoji:'👨‍⚕️', docName:'Dr. Praveen Das', spec:'Orthopedist', type:'In-Person', status:'cancelled' },
+  ]
+};
+
+const BLOGS = [
+  { emoji:'🫀', tag:'Heart Health', title:'10 Early Warning Signs of Heart Disease You Shouldn\'t Ignore', desc:'Understanding early symptoms can save lives. Cardiologists explain the subtle signs most people overlook.', author:'Dr. Anil Sharma', date:'5 Jan 2025', readTime:'4 min read' },
+  { emoji:'🧘', tag:'Mental Health', title:'How to Manage Anxiety in the Modern World: A Doctor\'s Guide', desc:'Practical, evidence-based strategies from a psychiatrist to help you navigate daily stress and anxiety.', author:'Dr. Ananya Singh', date:'3 Jan 2025', readTime:'6 min read' },
+  { emoji:'🥗', tag:'Nutrition', title:'Diabetes-Friendly Diet: What to Eat and What to Avoid', desc:'A comprehensive nutrition guide reviewed by endocrinologists for managing blood sugar effectively.', author:'Dr. Ravi Kumar', date:'1 Jan 2025', readTime:'5 min read' },
+  { emoji:'🏃', tag:'Fitness', title:'Exercise for Joint Health: Safe Workouts for Arthritis', desc:'Orthopedic-approved exercises that keep your joints healthy without causing pain or inflammation.', author:'Dr. Praveen Das', date:'28 Dec 2024', readTime:'3 min read' },
+  { emoji:'👩‍⒕', tag:'Women\'s Health', title:'PCOS Explained: Symptoms, Treatment and Lifestyle Changes', desc:'Everything you need to know about polycystic ovary syndrome from India\'s leading gynecologists.', author:'Dr. Sunita Roy', date:'25 Dec 2024', readTime:'7 min read' },
+  { emoji:'👁️', tag:'Eye Health', title:'Screen Time and Your Eyes: How to Protect Your Vision', desc:'With increasing digital use, ophthalmologists share the best practices to protect long-term eye health.', author:'Dr. Sanjay Gupta', date:'22 Dec 2024', readTime:'4 min read' },
+];
+
+// ===== STATE =====
+let isLoggedIn = false;
+
+// ===== NAVIGATION =====
+function goPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  window.scrollTo(0, 0);
+  updateNavActive(page);
+  if (page === 'doctors') renderAllDoctors();
+  if (page === 'hospitals') renderHospitals('all-hospitals-grid');
+  if (page === 'appointments') renderAppointments();
+  if (page === 'admin') renderAdminDoctors();
+  if (page === 'health-tips') renderBlogs();
+}
+
+function updateNavActive(page) {
+  const map = { home:0, doctors:1, hospitals:2, 'health-tips':3, contact:4 };
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  const links = document.querySelectorAll('.nav-links a');
+  if (map[page] !== undefined) links[map[page]]?.classList.add('active');
+}
+
+function setBnav(tab) {
+  document.querySelectorAll('.bnav-item').forEach(b => b.classList.remove('active'));
+  document.getElementById('bn-' + tab)?.classList.add('active');
+}
+
+// ===== RENDER FUNCTIONS =====
+function createDoctorCard(d) {
+  return `<div class="doctor-card" onclick="openDoctor(${d.id})">
+    <div class="doc-img">
+      <span style="font-size:60px;position:relative;z-index:1">${d.emoji}</span>
+      <div class="doc-avail-badge ${d.avail}"><div class="dot"></div>${d.avail === 'available' ? 'Available' : 'Busy'}</div>
+      <div class="doc-wish"><i class="far fa-heart"></i></div>
+    </div>
+    <div class="doc-body">
+      <div class="doc-spec-tag">${d.spec}</div>
+      <div class="doc-name">${d.name}</div>
+      <div class="doc-qual">${d.qual}</div>
+      <div class="doc-rating">
+        <span class="stars">${'★'.repeat(Math.round(d.rating))}${'☆'.repeat(5-Math.round(d.rating))}</span>
+        <span class="rval">${d.rating}</span>
+        <span class="rcnt">(${d.reviews} reviews)</span>
+      </div>
+      <div class="doc-footer">
+        <div><div class="doc-fee">₹${d.fee}<small>/consult</small></div><div class="doc-exp">${d.exp} experience</div></div>
+        <button class="doc-book-btn" onclick="event.stopPropagation();openDoctor(${d.id})"><i class="fas fa-calendar-plus"></i> Book</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderHomeDoctors() {
+  const el = document.getElementById('home-doctors-grid');
+  if (el) el.innerHTML = DOCTORS.slice(0, 4).map(createDoctorCard).join('');
+}
+
+function renderAllDoctors() {
+  const el = document.getElementById('all-doctors-grid');
+  if (el) el.innerHTML = DOCTORS.map(createDoctorCard).join('');
+  document.getElementById('doc-result-info').innerHTML = `Showing <b>${DOCTORS.length}</b> doctors`;
+  document.getElementById('filter-toggle').style.display = window.innerWidth < 768 ? 'flex' : 'none';
+}
+
+function filterDoctors() {
+  const q = document.getElementById('doc-search')?.value.toLowerCase() || '';
+  const filtered = DOCTORS.filter(d => d.name.toLowerCase().includes(q) || d.spec.toLowerCase().includes(q));
+  document.getElementById('all-doctors-grid').innerHTML = filtered.map(createDoctorCard).join('');
+  document.getElementById('doc-result-info').innerHTML = `Showing <b>${filtered.length}</b> doctors`;
+}
+
+function openDoctor(id) {
+  const d = DOCTORS.find(x => x.id === id) || DOCTORS[0];
+  document.getElementById('detail-doc-name').textContent = d.name;
+  document.getElementById('detail-name').textContent = d.name;
+  document.getElementById('detail-spec').textContent = d.spec;
+  document.getElementById('detail-qual').textContent = d.qual;
+  document.getElementById('detail-avail').textContent = d.avail === 'available' ? 'Available Now' : 'Busy';
+  document.getElementById('detail-loc').textContent = d.loc;
+  document.getElementById('detail-fee').textContent = `₹${d.fee}`;
+  document.getElementById('detail-doc-img').textContent = d.emoji;
+  document.getElementById('dm-exp').textContent = d.exp;
+  document.getElementById('dm-rating').textContent = d.rating;
+  document.getElementById('dm-patients').textContent = d.patients;
+  document.getElementById('dm-reviews').textContent = d.reviews;
+  document.getElementById('detail-about').textContent = d.about;
+  document.getElementById('detail-expertise').innerHTML = d.expertise.map(e => `<span style="padding:4px 12px;background:rgba(13,115,119,0.08);border:1px solid rgba(13,115,119,0.2);border-radius:100px;font-size:12px;font-weight:600;color:var(--primary)">${e}</span>`).join('');
+  document.getElementById('bs-doc-name').textContent = d.name;
+  goPage('doctor-detail');
+}
+
+function createHospitalCard(h) {
+  return `<div class="hospital-card">
+    <div class="hosp-img"><span>${h.emoji}</span><div class="hosp-type-badge">${h.type}</div></div>
+    <div class="hosp-body">
+      <div class="hosp-name">${h.name}</div>
+      <div class="hosp-addr"><i class="fas fa-location-dot"></i>${h.addr}</div>
+      <div class="hosp-stats">
+        <div class="hosp-stat"><div class="hval">${h.docs}+</div><div class="hlbl">Doctors</div></div>
+        <div class="hosp-stat"><div class="hval">${h.depts}</div><div class="hlbl">Depts</div></div>
+        <div class="hosp-stat"><div class="hval">⭐${h.rating}</div><div class="hlbl">Rating</div></div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderHospitals(targetId) {
+  const el = document.getElementById(targetId);
+  if (el) el.innerHTML = HOSPITALS.map(createHospitalCard).join('');
+}
+
+function renderAppointments() {
+  const ul = document.getElementById('upcoming-appts-list');
+  const hl = document.getElementById('history-appts-list');
+  if (ul) ul.innerHTML = APPOINTMENTS.upcoming.map(a => appointmentCard(a)).join('') || '<div class="empty-state"><div class="icon">📅</div><h3>No upcoming appointments</h3><p>Book a consultation to get started</p><button class="btn-primary" onclick="goPage(\'doctors\')" style="margin-top:16px"><i class="fas fa-calendar-plus"></i> Book Now</button></div>';
+  if (hl) hl.innerHTML = APPOINTMENTS.history.map(a => appointmentCard(a)).join('');
+}
+
+function appointmentCard(a) {
+  const isUpcoming = a.status === 'upcoming';
+  const isCompleted = a.status === 'completed';
+  return `<div class="appt-card">
+    <div class="appt-card-header">
+      <div><div class="appt-id">${a.id}</div><div class="appt-date">${a.date}</div></div>
+      <span class="status-badge status-${a.status}">${a.status.charAt(0).toUpperCase()+a.status.slice(1)}</span>
+    </div>
+    <div class="appt-doc-row">
+      <div class="appt-doc-img">${a.emoji}</div>
+      <div>
+        <div class="appt-doc-name">${a.docName}</div>
+        <div class="appt-doc-spec">${a.spec}</div>
+        <div class="appt-time"><i class="fas fa-clock"></i> ${a.time} • ${a.type}</div>
+      </div>
+    </div>
+    <div class="appt-actions">
+      ${isUpcoming ? `<button class="btn-join" onclick="showToast('Joining video call...','success')"><i class="fas fa-video"></i> Join Call</button>` : ''}
+      ${isCompleted ? `<button class="btn-download" onclick="showToast('Downloading prescription...','success')"><i class="fas fa-file-medical"></i> Prescription</button><button class="btn-download" onclick="showToast('Downloading report...','success')"><i class="fas fa-flask-vial"></i> Lab Report</button>` : ''}
+      ${isUpcoming ? `<button class="btn-ghost" onclick="showToast('Appointment rescheduled!','success')"><i class="fas fa-calendar-xmark"></i> Reschedule</button><button class="btn-cancel" onclick="showToast('Appointment cancelled','success')"><i class="fas fa-times"></i> Cancel</button>` : ''}
+      ${isCompleted ? `<button class="btn-primary" style="padding:8px 14px;font-size:12px" onclick="openDoctor(1)"><i class="fas fa-rotate-right"></i> Book Again</button>` : ''}
+    </div>
+  </div>`;
+}
+
+function renderBlogs() {
+  const el = document.getElementById('blog-grid');
+  if (el) el.innerHTML = BLOGS.map(b => `
+    <div class="blog-card">
+      <div class="blog-img">${b.emoji}</div>
+      <div class="blog-body">
+        <div class="blog-tag">${b.tag}</div>
+        <div class="blog-title">${b.title}</div>
+        <div class="blog-desc">${b.desc}</div>
+        <div class="blog-meta">
+          <span>${b.author}</span>
+          <span>${b.readTime}</span>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderAdminDoctors() {
+  const tbody = document.getElementById('admin-doctors-tbody');
+  if (!tbody) return;
+  tbody.innerHTML = DOCTORS.map(d => `
+    <tr>
+      <td><div style="display:flex;align-items:center;gap:10px"><span style="font-size:22px">${d.emoji}</span><div><div class="td-name">${d.name}</div><div style="font-size:11px;color:var(--text3)">${d.qual.split(' — ')[0]}</div></div></div></td>
+      <td>${d.spec}</td>
+      <td>${d.exp}</td>
+      <td class="td-mono" style="color:var(--primary)">₹${d.fee}</td>
+      <td>⭐ ${d.rating}</td>
+      <td><span class="status-badge status-upcoming">Active</span></td>
+      <td style="display:flex;gap:6px">
+        <button class="btn-ghost" style="font-size:11px;padding:5px 10px" onclick="showToast('Edit doctor','success')"><i class="fas fa-pen"></i></button>
+        <button style="padding:5px 10px;font-size:11px;background:rgba(239,68,68,0.1);color:#dc2626;border:1px solid rgba(239,68,68,0.2);border-radius:8px;cursor:pointer" onclick="showToast('Doctor removed','success')"><i class="fas fa-trash"></i></button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+// ===== AUTH =====
+function doLogin() {
+  isLoggedIn = true;
+  document.getElementById('nav-login-btn').style.display = 'none';
+  document.getElementById('nav-signup-btn').style.display = 'none';
+  document.getElementById('nav-profile-btn').style.display = 'flex';
+  showToast('Welcome back! 👋 Signed in successfully.', 'success');
+  goPage('home');
+}
+
+function doSignup() {
+  isLoggedIn = true;
+  document.getElementById('nav-login-btn').style.display = 'none';
+  document.getElementById('nav-signup-btn').style.display = 'none';
+  document.getElementById('nav-profile-btn').style.display = 'flex';
+  showToast('Account created successfully! 🎉', 'success');
+  goPage('home');
+}
+
+function doLogout() {
+  isLoggedIn = false;
+  document.getElementById('nav-login-btn').style.display = 'flex';
+  document.getElementById('nav-signup-btn').style.display = 'flex';
+  document.getElementById('nav-profile-btn').style.display = 'none';
+  showToast('Signed out successfully.', 'success');
+  goPage('home');
+}
+
+// ===== UI HELPERS =====
+function toggleTheme() {
+  const html = document.documentElement;
+  const isDark = html.dataset.theme === 'dark';
+  html.dataset.theme = isDark ? 'light' : 'dark';
+  document.getElementById('theme-icon').className = isDark ? 'fas fa-sun' : 'fas fa-circle-half-stroke';
+}
+
+function showToast(msg, type = 'success') {
+  const container = document.getElementById('toast-container');
+  const toast = document.createElement('div');
+  toast.className = `toast ${type}`;
+  toast.innerHTML = `<i class="fas fa-${type === 'success' ? 'circle-check' : 'circle-xmark'}"></i> ${msg}`;
+  container.appendChild(toast);
+  setTimeout(() => { toast.style.opacity = '0'; toast.style.transform = 'translateX(100px)'; setTimeout(() => toast.remove(), 300); }, 3500);
+}
+
+function showModal(title, bodyHTML) {
+  document.getElementById('modal-title').textContent = title;
+  document.getElementById('modal-body').innerHTML = bodyHTML;
+  document.getElementById('modal-overlay').classList.add('open');
+}
+
+function closeModal() { document.getElementById('modal-overlay').classList.remove('open'); }
+document.getElementById('modal-overlay').addEventListener('click', function(e) { if (e.target === this) closeModal(); });
+
+function toggleFaq(el) { el.parentElement.classList.toggle('open'); }
+function togglePwd(id) { const i = document.getElementById(id); i.type = i.type === 'password' ? 'text' : 'password'; }
+
+function toggleFilter(el) {
+  el.parentElement.querySelectorAll('.filter-opt').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function toggleChip(el) {
+  el.parentElement.querySelectorAll('.spec-chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function selectSlot(el) {
+  if (el.classList.contains('unavailable')) return;
+  el.closest('.time-slots').querySelectorAll('.slot').forEach(s => s.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function selectConsultType(el) {
+  el.parentElement.querySelectorAll('.consult-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function selectDate(el) {
+  el.parentElement.querySelectorAll('.date-pill').forEach(d => d.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function selectPayment(el) {
+  el.parentElement.querySelectorAll('.pay-method').forEach(m => m.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function switchTab(el, id) {
+  el.closest('.tabs-nav').querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  ['about','schedule','reviews'].forEach(t => { const p = document.getElementById('tab-' + t); if (p) p.classList.remove('active'); });
+  const target = document.getElementById('tab-' + id);
+  if (target) target.classList.add('active');
+}
+
+function switchApptTab(el, id) {
+  el.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('tab-upcoming-appts').classList.toggle('active', id === 'upcoming');
+  document.getElementById('tab-history-appts').classList.toggle('active', id === 'history');
+}
+
+function switchProfileTab(tab, el) {
+  ['personal','medical','security','notif'].forEach(t => { const e = document.getElementById('pc-' + t); if (e) e.classList.add('hidden'); });
+  document.getElementById('pc-' + tab)?.classList.remove('hidden');
+  document.querySelectorAll('.p-nav-item').forEach(n => n.classList.remove('active'));
+  if (el) el.classList.add('active');
+}
+
+function switchAdminTab(tab, el) {
+  const panels = ['dashboard','doctors','hospitals-admin','appointments-admin','patients','records','payments','coupons','tickets','faq-admin','settings-admin','payment-gw','notif-settings','analytics'];
+  panels.forEach(p => { const e = document.getElementById('admin-' + p); if (e) e.classList.add('hidden'); });
+  const target = document.getElementById('admin-' + tab);
+  if (target) target.classList.remove('hidden');
+  document.querySelectorAll('.adm-nav-item').forEach(n => n.classList.remove('active'));
+  if (el) el.classList.add('active');
+  if (tab === 'doctors') renderAdminDoctors();
+}
+
+function applyCoupon() {
+  const code = document.getElementById('coupon-input')?.value.toUpperCase();
+  const msg = document.getElementById('coupon-msg');
+  if (!msg) return;
+  if (code === 'HEALTH20') { msg.innerHTML = '<span style="color:var(--primary)"><i class="fas fa-check-circle"></i> 20% discount applied!</span>'; document.getElementById('bs-discount').textContent = '-₹160'; document.getElementById('bs-total').textContent = '₹902'; }
+  else if (code === 'FIRST100') { msg.innerHTML = '<span style="color:var(--primary)"><i class="fas fa-check-circle"></i> ₹100 flat discount applied!</span>'; document.getElementById('bs-discount').textContent = '-₹100'; document.getElementById('bs-total').textContent = '₹962'; }
+  else if (code) { msg.innerHTML = '<span style="color:var(--accent)"><i class="fas fa-times-circle"></i> Invalid coupon code.</span>'; }
+}
+
+function confirmBooking() {
+  showToast('Processing payment...', 'success');
+  setTimeout(() => {
+    showToast('🎉 Appointment confirmed! You\'ll receive an SMS & email confirmation.', 'success');
+    setTimeout(() => goPage('appointments'), 2000);
+  }, 2000);
+}
+
+// ===== CHAT =====
+function openChat() { document.getElementById('chat-overlay').classList.add('open'); }
+function closeChat() { document.getElementById('chat-overlay').classList.remove('open'); }
+document.getElementById('chat-overlay').addEventListener('click', function(e) { if (e.target === this) closeChat(); });
+
+const AI_RESPONSES = [
+  "Based on your symptoms, I'd recommend consulting a <b>General Physician</b> for initial evaluation. Would you like me to find available doctors near you?",
+  "Those symptoms could be related to multiple conditions. Please consult a qualified doctor for accurate diagnosis. I can help you book an appointment with a specialist.",
+  "I understand your concern. For chest pain, it's important to seek immediate medical attention. Would you like to see available <b>Cardiologists</b> right now?",
+  "Great question! For headaches and fever, a <b>General Physician</b> is the right first step. I found 8 available doctors near Jaipur. Shall I show them?",
+  "Based on your location in Jaipur, I can suggest several verified specialists. Would you like me to filter by availability and consultation fee?",
+];
+let aiIdx = 0;
+
+function sendChat() {
+  const input = document.getElementById('chat-input');
+  const msgs = document.getElementById('chat-messages');
+  if (!input.value.trim()) return;
+  const userMsg = document.createElement('div');
+  userMsg.className = 'chat-msg user';
+  userMsg.textContent = input.value;
+  msgs.appendChild(userMsg);
+  input.value = '';
+  msgs.scrollTop = msgs.scrollHeight;
+  setTimeout(() => {
+    const botMsg = document.createElement('div');
+    botMsg.className = 'chat-msg bot';
+    botMsg.innerHTML = AI_RESPONSES[aiIdx % AI_RESPONSES.length];
+    msgs.appendChild(botMsg);
+    msgs.scrollTop = msgs.scrollHeight;
+    aiIdx++;
+  }, 800);
+}
+
+// ===== INIT =====
+renderHomeDoctors();
+renderHospitals('home-hospitals');
+renderAppointments();
+renderBlogs();
+
+// Initialize tabs
+document.getElementById('tab-upcoming-appts').classList.add('active');
+document.getElementById('tab-history-appts').classList.remove('active');
+</script>
+</body>
+</html>
